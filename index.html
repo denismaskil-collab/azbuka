@@ -338,13 +338,19 @@ canvas{border:3px solid #fff;box-shadow:0 8px 0 #c9d9e6,0 14px 22px #1a3a5a22;ba
 .wsum{display:flex;flex-direction:column;gap:6px;align-items:center}
 .hills{position:fixed;left:-10%;right:-10%;bottom:0;height:16vh;pointer-events:none;z-index:6;background:radial-gradient(ellipse 60% 100% at 20% 100%,#a8dd7a 0,#a8dd7a 70%,#0000 71%),radial-gradient(ellipse 55% 85% at 75% 100%,#8fd05f 0,#8fd05f 70%,#0000 71%),radial-gradient(ellipse 40% 55% at 48% 100%,#99d66a 0,#99d66a 70%,#0000 71%)}
 .stage>.scroll{padding-bottom:calc(16vh + 56px)}
+.crit{position:fixed;left:-10%;right:-10%;bottom:0;height:16vh;pointer-events:none;z-index:5}
+.cr{position:absolute;font-style:normal;font-size:clamp(40px,9vmin,64px);line-height:1;transform:translate(-50%,0);animation:peek 1.7s ease-in-out forwards}
+@keyframes peek{0%{transform:translate(-50%,75%)}22%{transform:translate(-50%,-30%) rotate(-8deg)}38%{transform:translate(-50%,-30%) rotate(8deg)}54%{transform:translate(-50%,-30%) rotate(-6deg)}70%{transform:translate(-50%,-30%) rotate(0)}100%{transform:translate(-50%,85%)}}
+.hills{transform-origin:50% 100%}.hills.bump{animation:hbump .35s}
+@keyframes hbump{40%{transform:scaleY(.93)}}
+.rbtn.solo{left:max(14px,env(safe-area-inset-left))}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 const D={"letters": {"А": {"m": "s", "say": "ааа", "w": [["🍉", "арбуз"], ["🍍", "ананас"], ["🚌", "автобус"]], "sim": "ОЛД"}, "Б": {"m": "s", "say": "б", "w": [["🦋", "бабочка"], ["🍌", "банан"], ["🥁", "барабан"]], "sim": "ВЕЪ"}, "В": {"m": "s", "say": "в", "w": [["🐺", "волк"], ["🍒", "вишня"], ["🚲", "велосипед"]], "sim": "БЕЗ"}, "Г": {"m": "s", "say": "г", "w": [["🍄", "гриб"], ["🎸", "гитара"], ["🍐", "груша"]], "sim": "ТРЛ"}, "Д": {"m": "s", "say": "д", "w": [["🏠", "дом"], ["🌳", "дерево"], ["🦖", "динозавр"]], "sim": "ЛАО"}, "Е": {"m": "s", "say": "е", "w": [["🌲", "ель"], ["🦝", "енот"], ["🦄", "единорог"]], "sim": "БЁС"}, "Ё": {"m": "h", "say": "ё", "w": [["🦔", "ёж"], ["🍯", "мёд"], ["🧊", "лёд"]], "sim": "ЕЖЫ"}, "Ж": {"m": "h", "say": "жжж", "w": [["🦒", "жираф"], ["🪲", "жук"], ["✂️", "ножницы"]], "sim": "ХКШ"}, "З": {"m": "s", "say": "ззз", "w": [["🐰", "заяц"], ["🦓", "зебра"], ["⭐", "звезда"]], "sim": "ВЭЖ"}, "И": {"m": "s", "say": "и", "w": [["🧸", "игрушка"], ["🦃", "индюк"], ["🪡", "иголка"]], "sim": "НПЧ"}, "Й": {"m": "h", "say": "й", "w": [["🧘", "йога"], ["👕", "майка"], ["🫖", "чайник"]], "sim": "ИНЦ"}, "К": {"m": "s", "say": "к", "w": [["🐱", "кот"], ["🐳", "кит"], ["🐄", "корова"]], "sim": "НХЖ"}, "Л": {"m": "s", "say": "ллл", "w": [["🦊", "лиса"], ["🥄", "ложка"], ["⛵", "лодка"]], "sim": "ДПН"}, "М": {"m": "s", "say": "ммм", "w": [["🐻", "мишка"], ["🐭", "мышка"], ["🥛", "молоко"]], "sim": "НПЛ"}, "Н": {"m": "s", "say": "ннн", "w": [["👃", "нос"], ["🧦", "носки"], ["🎵", "ноты"]], "sim": "ИПК"}, "О": {"m": "s", "say": "ооо", "w": [["🐑", "овца"], ["☁️", "облако"], ["🥒", "огурец"]], "sim": "СЭФ"}, "П": {"m": "s", "say": "п", "w": [["🕷️", "паук"], ["🐧", "пингвин"], ["🍅", "помидор"]], "sim": "НГТ"}, "Р": {"m": "s", "say": "ррр", "w": [["🐟", "рыба"], ["🚀", "ракета"], ["🤖", "робот"]], "sim": "ФВБ"}, "С": {"m": "s", "say": "сссс", "w": [["🐘", "слон"], ["🧀", "сыр"], ["☀️", "солнце"]], "sim": "ОЭЕ"}, "Т": {"m": "s", "say": "т", "w": [["🐯", "тигр"], ["🍰", "торт"], ["🚜", "трактор"]], "sim": "ГПН"}, "У": {"m": "s", "say": "ууу", "w": [["🦆", "утка"], ["🐌", "улитка"], ["🎣", "удочка"]], "sim": "ЧХЦ"}, "Ф": {"m": "s", "say": "фффф", "w": [["🚩", "флаг"], ["🔦", "фонарь"], ["🦩", "фламинго"]], "sim": "ЮРО"}, "Х": {"m": "s", "say": "х", "w": [["🍞", "хлеб"], ["🐹", "хомяк"], ["🏒", "хоккей"]], "sim": "ЖКЧ"}, "Ц": {"m": "s", "say": "ц", "w": [["🌸", "цветок"], ["🐥", "цыплёнок"], ["🎪", "цирк"]], "sim": "ЩЧШ"}, "Ч": {"m": "s", "say": "ч", "w": [["🫖", "чайник"], ["⌚", "часы"], ["🐢", "черепаха"]], "sim": "ЦЬУ"}, "Ш": {"m": "s", "say": "шшш", "w": [["🎈", "шар"], ["🧣", "шарф"], ["🍫", "шоколад"]], "sim": "ЩЦЖ"}, "Щ": {"m": "s", "say": "щщщ", "w": [["🪥", "щётка"], ["🐶", "щенок"], ["🛡️", "щит"]], "sim": "ШЦЧ"}, "Ъ": {"m": "h", "say": "", "w": [["🏢", "подъезд"], ["🤗", "объятия"], ["🎬", "съёмка"]], "sim": "ЬЫБ", "nm": "твёрдый знак", "fnd": "Найди твёрдый знак", "intro": "Это твёрдый знак. Он не говорит. Он прячется внутри слов.", "hear": "Найди слова, где спряталась эта буква"}, "Ы": {"m": "h", "say": "ыыы", "w": [["🐟", "рыба"], ["🧀", "сыр"], ["🧼", "мыло"]], "sim": "ЬЪИ"}, "Ь": {"m": "h", "say": "", "w": [["🐴", "конь"], ["🦌", "олень"], ["🧂", "соль"]], "sim": "ЪЫБ", "nm": "мягкий знак", "fnd": "Найди мягкий знак", "intro": "Это мягкий знак. Он не говорит. Он делает звук мягким.", "hear": "Найди слова, где спряталась эта буква"}, "Э": {"m": "s", "say": "эээ", "w": [["📺", "экран"], ["🍦", "эскимо"], ["🏗️", "экскаватор"]], "sim": "ЗСЕ"}, "Ю": {"m": "h", "say": "ю", "w": [["👗", "юбка"], ["🔑", "ключ"], ["🌷", "тюльпан"]], "sim": "ОФЫ"}, "Я": {"m": "s", "say": "я", "w": [["🍎", "яблоко"], ["🥚", "яйцо"], ["🍓", "ягода"]], "sim": "ДРИ"}}, "units": [{"ic": "🌱", "t": "Гласные", "c": "#58cc02", "lessons": [{"t": "letters", "ls": "АО"}, {"t": "letters", "ls": "УИ"}, {"t": "letters", "ls": "ЫЭ"}, {"t": "review", "ls": "АОУИЫЭ"}]}, {"ic": "🌿", "t": "Согласные", "c": "#1cb0f6", "lessons": [{"t": "letters", "ls": "МП"}, {"t": "letters", "ls": "БТ"}, {"t": "letters", "ls": "ДН"}, {"t": "letters", "ls": "К"}, {"t": "review", "ls": "МПБТДНК"}]}, {"ic": "🧩", "t": "Первые слоги", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["МА", "МО", "МУ"]}, {"t": "syl", "syl": ["ПА", "ПО", "ПУ"]}, {"t": "syl", "syl": ["ТА", "ТО", "ТУ"]}, {"t": "syl", "syl": ["НА", "НО", "НУ"]}, {"t": "syl", "syl": ["КА", "КО", "КИ"]}, {"t": "syl", "syl": ["БА", "ДА", "ДО"]}, {"t": "syl", "syl": ["МА", "ПО", "ТУ", "НИ", "КО", "ДА"]}]}, {"ic": "📖", "t": "Первые слова", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["мама", "папа"]}, {"t": "words", "ws": ["кот", "кит", "дом"]}, {"t": "words", "ws": ["мак", "нота", "дым"]}, {"t": "words", "ws": ["банан", "бант", "кино"]}]}, {"ic": "🍄", "t": "Ещё согласные", "c": "#ff4b4b", "lessons": [{"t": "letters", "ls": "ГВ"}, {"t": "letters", "ls": "ХФ"}, {"t": "letters", "ls": "СЗ"}, {"t": "letters", "ls": "ЛР"}, {"t": "letters", "ls": "ЖШ"}, {"t": "letters", "ls": "ЧЩ"}, {"t": "letters", "ls": "Ц"}, {"t": "review", "ls": "ГВХФСЗЛРЖШЧЩЦ"}]}, {"ic": "🧩", "t": "Слоги 2", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["СА", "СО", "СУ"]}, {"t": "syl", "syl": ["ЛА", "ЛО", "ЛУ"]}, {"t": "syl", "syl": ["РА", "РО", "РЫ"]}, {"t": "syl", "syl": ["ВА", "ВО", "ВУ"]}, {"t": "syl", "syl": ["ША", "ШУ", "ШИ"]}, {"t": "syl", "syl": ["ЗА", "ЗО", "ГУ"]}, {"t": "syl", "syl": ["ФА", "ХО", "ЖУ"]}]}, {"ic": "📖", "t": "Слова 2", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["сок", "сыр", "слон"]}, {"t": "words", "ws": ["лук", "шар", "жук"]}, {"t": "words", "ws": ["рыба", "волк", "лиса"]}, {"t": "words", "ws": ["гриб", "зуб", "сумка"]}, {"t": "words", "ws": ["шарф", "мышка", "торт"]}]}, {"ic": "🌈", "t": "Особые буквы", "c": "#00cd9c", "lessons": [{"t": "letters", "ls": "ЕЁ"}, {"t": "letters", "ls": "ЮЯ"}, {"t": "letters", "ls": "Й"}, {"t": "letters", "ls": "ЬЪ"}, {"t": "review", "ls": "ЕЁЮЯЙЬЪ"}]}, {"ic": "🏆", "t": "Слова 3", "c": "#ffc800", "lessons": [{"t": "words", "ws": ["ёж", "ель", "ёлка"]}, {"t": "words", "ws": ["юбка", "яйцо", "ягода"]}, {"t": "words", "ws": ["яблоко", "конь", "соль"]}, {"t": "words", "ws": ["чай", "зебра", "кролик"]}]}], "words": {"мама": "👩", "папа": "👨", "кот": "🐱", "кит": "🐳", "дом": "🏠", "мак": "🌺", "нота": "🎵", "дым": "💨", "банан": "🍌", "бант": "🎀", "кино": "🎬", "сок": "🧃", "сыр": "🧀", "слон": "🐘", "лук": "🧅", "шар": "🎈", "жук": "🪲", "рыба": "🐟", "волк": "🐺", "лиса": "🦊", "гриб": "🍄", "зуб": "🦷", "сумка": "👜", "шарф": "🧣", "мышка": "🐭", "торт": "🍰", "ёж": "🦔", "ель": "🌲", "ёлка": "🎄", "юбка": "👗", "яйцо": "🥚", "ягода": "🍓", "яблоко": "🍎", "конь": "🐴", "соль": "🧂", "чай": "🍵", "зебра": "🦓", "кролик": "🐰"}};
-const APP_VERSION='1.6.1',APP_DATE='15.12.2026';
+const APP_VERSION='1.7.0',APP_DATE='15.12.2026';
 const LET=D.letters, WORDS=D.words, UNITS=D.units;
 const LESSONS=[];UNITS.forEach((u,ui)=>u.lessons.forEach(L=>{L.id=LESSONS.length;L.unit=ui;LESSONS.push(L)}));
 const KNOWN=[];{const k=[];LESSONS.forEach(L=>{if(L.t==='letters')L.ls.split('').forEach(c=>k.push(c));KNOWN.push(k.slice())})}
@@ -552,12 +558,13 @@ function home(u){
     });
     h+=`</div>`;
   });
-  app.innerHTML=h+`</div><div class="hills"></div></div>`;bindSnd();document.getElementById('stk').onclick=streakScreen;
+  app.innerHTML=h+`</div><div class="crit" id="crit"></div><div class="hills"></div></div>`;bindSnd();document.getElementById('stk').onclick=streakScreen;
   const hasNew=ITEMS.some(it=>itemOwned(it)&&!P.wd.seen.includes(it.id));
   app.insertAdjacentHTML('beforeend',`<button class="wbtn" id="wbtn" aria-label="Гардероб">${foxSVG()}${hasNew?'<i class="nd">!</i>':''}</button>`);
   document.getElementById('wbtn').onclick=wardrobeScreen;
-  app.insertAdjacentHTML('beforeend','<button class="abtn" id="abtn" aria-label="Игры">🎮</button>');document.getElementById('abtn').onclick=gamesScreen;
-  if(practiceReady()){app.insertAdjacentHTML('beforeend','<button class="rbtn" id="rbtn" aria-label="Повторение">🔁</button>');document.getElementById('rbtn').onclick=runPractice}
+  const gamesOpen=P.days.includes(today());
+  if(gamesOpen){app.insertAdjacentHTML('beforeend','<button class="abtn" id="abtn" aria-label="Игры">🎮</button>');document.getElementById('abtn').onclick=gamesScreen}
+  if(practiceReady()){app.insertAdjacentHTML('beforeend','<button class="rbtn'+(gamesOpen?'':' solo')+'" id="rbtn" aria-label="Повторение">🔁</button>');document.getElementById('rbtn').onclick=runPractice}
   app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const id=+b.dataset.id;if(!unlocked(id)){b.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:250});sayParts([pp('locked')]);return}runLesson(id)});
   const g=document.getElementById('gear');
   g.onclick=()=>askAdult(parentScreen);
@@ -797,6 +804,7 @@ const SAFE_L=['А','О','У','М','П','Т'];
 function gameLetters(){const ls=learned().ls.filter(l=>LET[l]&&!'ЪЬ'.includes(l));return ls.length>=3?ls:SAFE_L}
 const gTop=(mid='')=>`<div class="top"><div><button class="round" id="back" aria-label="Игры">🎮</button></div><div>${mid}</div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>`;
 function gamesScreen(){
+  if(!P.days.includes(today())){home();return}
   sess++;clearTimers();stopSpeech();
   const bk=bookPages().length;
   const T=[['az','🔤','Азбука'],['catch','🫧','Лови букву'],['fish','🎣','Рыбалка'],['mem','🃏','Память'],['book','📖','Книжка',!bk],['draw','🎨','Рисуем'],['fox','🦊','Лиса']];
@@ -952,6 +960,33 @@ function foxPlay(){
       feeds++;sayParts([pp(feeds>5?'fox_full':'fox_yum')])};
   });
 }
+/* ---------- холмики: касание ---------- */
+const CRIT={'🐿️':'белка','🐰':'зайчик','🦔':'ёжик','🐛':'гусеница','🐞':'божья коровка','🐸':'лягушка','🐭':'мышка','🐥':'цыплёнок'};
+function hillHit(px,py){
+  const h=document.querySelector('.hills');if(!h)return null;
+  const r=h.getBoundingClientRect(),W=r.width,H=r.height,x=px-r.left,y=py-r.top;
+  if(!(H>0)||y<0||y>H||x<0||x>W)return null;
+  const tops=[[.20,.60,1],[.75,.55,.85],[.48,.40,.55]].map(([cx,rx,ry])=>{
+    const ex=(x-cx*W)/(rx*W*.7);return Math.abs(ex)>=1?null:H-(ry*H*.7)*Math.sqrt(1-ex*ex)}).filter(v=>v!==null);
+  if(!tops.length)return null;
+  const surface=Math.min(...tops);
+  return y>=surface?{x,H,surface}:null;
+}
+function spawnCritter(hit){
+  const layer=document.getElementById('crit');if(!layer||layer.childElementCount>5)return;
+  const emo=pick(Object.keys(CRIT)),c=document.createElement('i');c.className='cr';c.textContent=emo;
+  c.style.left=hit.x+'px';c.style.bottom=(hit.H-hit.surface-10)+'px';
+  layer.appendChild(c);setTimeout(()=>c.remove(),1800);
+  const hl=document.querySelector('.hills');hl.classList.remove('bump');void hl.offsetWidth;hl.classList.add('bump');
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  sayParts([afterPart(CRIT[emo])]);
+}
+app.addEventListener('click',e=>{
+  if(!document.querySelector('.hills'))return;
+  if(e.target.closest&&e.target.closest('.wbtn,.abtn,.rbtn,.top'))return;
+  const hit=hillHit(e.clientX,e.clientY);if(!hit)return;
+  e.stopPropagation();e.preventDefault();spawnCritter(hit);
+},true);
 function wearItem(it,on){
   const w=wornList().filter(id=>{const o=ITEMS.find(x=>x.id===id);return o.slot!==it.slot&&id!==it.id});
   if(on)w.push(it.id);

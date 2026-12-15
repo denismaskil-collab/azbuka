@@ -1,11 +1,18 @@
-const C='abc-v5';
+const C='abc-v7',AC='abc-audio';
 const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==AC).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const u=new URL(req.url),own=u.origin===location.origin,font=FONT_HOSTS.includes(u.hostname);
+  if(own&&u.pathname.includes('/audio/')){
+    e.respondWith((async()=>{
+      const hit=await caches.match(u.href);if(hit)return hit;
+      try{const res=await fetch(u.href);if(res.ok){const cp=res.clone();caches.open(AC).then(c=>c.put(u.href,cp))}return res}catch(x){return Response.error()}
+    })());
+    return;
+  }
   if(own){
     e.respondWith(fetch(req,{cache:'no-cache'}).then(res=>{
       if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(req,cp))}
