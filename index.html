@@ -237,7 +237,7 @@ canvas{border:3px solid #fff;box-shadow:0 8px 0 #c9d9e6,0 14px 22px #1a3a5a22;ba
 .wbtn:active{transform:translateY(3px)}
 .wbtn .foxs{width:100%;animation:none;filter:none}
 .wbtn .nd{position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;background:#ff4b4b;color:#fff;font-style:normal;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;animation:pulse 1.2s infinite}
-.rbtn{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:clamp(64px,13vmin,88px);height:clamp(64px,13vmin,88px);border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#ddb0ff,#ce82ff);box-shadow:0 5px 0 #a55ee0,0 10px 16px #1a3a5a33;font-size:clamp(28px,6vmin,40px);cursor:pointer;line-height:1}
+.rbtn{position:fixed;left:calc(max(14px,env(safe-area-inset-left)) + clamp(64px,13vmin,88px) + 12px);bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:clamp(64px,13vmin,88px);height:clamp(64px,13vmin,88px);border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#ddb0ff,#ce82ff);box-shadow:0 5px 0 #a55ee0,0 10px 16px #1a3a5a33;font-size:clamp(28px,6vmin,40px);cursor:pointer;line-height:1}
 .rbtn:active{transform:translateY(3px)}
 .gate{position:fixed;inset:0;z-index:9999;background:rgba(20,30,50,.62);display:flex;align-items:center;justify-content:center;padding:12px}
 .gbox{position:relative;background:#fff;border-radius:26px;padding:20px 18px 16px;width:min(92vw,400px);max-height:94vh;overflow:auto;text-align:center;box-shadow:0 12px 40px #0006;color:#3c3c3c}
@@ -251,13 +251,42 @@ canvas{border:3px solid #fff;box-shadow:0 8px 0 #c9d9e6,0 14px 22px #1a3a5a22;ba
 .gb:active{transform:translateY(3px);box-shadow:0 1px 0 #c3d3e2}
 .gb.gok{background:#58cc02;box-shadow:0 4px 0 #58a700;color:#fff}
 .gb.gdel{background:#ffd9d9;box-shadow:0 4px 0 #e0aaaa}
+.abtn{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:clamp(64px,13vmin,88px);height:clamp(64px,13vmin,88px);border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#8fdcff,#1cb0f6);box-shadow:0 5px 0 #1899d6,0 10px 16px #1a3a5a33;font-size:clamp(26px,5.6vmin,38px);cursor:pointer;line-height:1}
+.abtn:active{transform:translateY(3px)}
+.azgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(68px,15vmin,100px),1fr));gap:clamp(8px,1.8vmin,14px);width:min(96vw,720px);overflow-y:auto;padding:6px 6px 14px;flex:1;min-height:0;align-content:start}
+.atile{aspect-ratio:1;border-radius:20px;border:3px solid #fff;font-weight:900;font-size:clamp(30px,8vmin,50px);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);color:#fff}
+.atile small{font-size:.55em;opacity:.9}
+.atile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.atile.v{background:#ff6a5a}.atile.c{background:#1cb0f6}.atile.s{background:#9aa5b1}
+.azbig.v{color:#ff5a48}.azbig.c{color:#1899d6}.azbig.s{color:#7b8794}
+.dcard{display:flex;align-items:center;gap:12px;width:min(92vw,420px);margin:6px auto 10px;padding:8px 16px;border-radius:22px;background:linear-gradient(180deg,#fff3c4,#ffd45e);border:3px solid #fff;box-shadow:0 5px 0 #e0a800,0 10px 14px #1a3a5a22;font-weight:900;font-size:clamp(16px,3.8vmin,24px);color:#7a4b00;cursor:pointer}
+.dcard .dl{width:clamp(44px,10vmin,60px);height:clamp(44px,10vmin,60px);border-radius:14px;background:#fff;color:#e0582b;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,6vmin,38px)}
+.dcard .dt{flex:1;text-align:left}.dcard .dst{font-size:1.5em}
+.dcard:active{transform:translateY(3px)}
+.dcard.done{background:linear-gradient(180deg,#eaffd6,#c9f5a0);box-shadow:0 5px 0 #58a700;color:#3a7a00}
+.mapwrap{width:100%;flex:1;min-height:0;overflow-y:auto;background:linear-gradient(180deg,#bfeaff 0,#e3f8c9 18%,#9fdc7a 100%)}
+.fmap{position:relative;width:min(100%,520px);margin:0 auto}
+.mpath{position:absolute;left:0;top:0;width:100%;height:100%}
+.mdc{position:absolute;font-style:normal;opacity:.9;pointer-events:none}
+.mgoal{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:clamp(54px,12vmin,84px);filter:drop-shadow(0 6px 4px #0003)}
+.mnode{position:absolute;transform:translate(-50%,-50%);width:clamp(78px,17vmin,106px);height:clamp(78px,17vmin,106px);border-radius:50%;border:4px solid #fff;background:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.22),0 12px 16px #0002;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mnode .mi{font-size:clamp(36px,8.4vmin,52px);line-height:1}
+.mnode .mp{position:absolute;right:-6px;top:-6px;min-width:30px;padding:2px 7px;border-radius:12px;background:#fff;color:#444;font-weight:900;font-size:clamp(12px,2.6vmin,16px);box-shadow:0 2px 0 #0002}
+.mnode.done .mp{background:#58cc02;color:#fff}
+.mnode .mt{position:absolute;top:100%;margin-top:8px;white-space:nowrap;font-weight:900;font-size:clamp(13px,2.8vmin,17px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4),0 0 6px rgba(0,0,0,.25)}
+.mnode.lock{filter:grayscale(.9) brightness(.9);opacity:.8}
+.mnode .mlk{position:absolute;left:-4px;bottom:-4px;font-style:normal;font-size:24px}
+.mnode.cur{animation:pulse 1.6s infinite}
+.mnode .mfox{position:absolute;left:50%;top:-88%;width:62%;transform:translateX(-50%);animation:bob 1.4s ease-in-out infinite}
+.mnode .mfox .foxs{width:100%;animation:none}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 const D={"letters": {"А": {"m": "s", "say": "ааа", "w": [["🍉", "арбуз"], ["🍍", "ананас"], ["🚌", "автобус"]], "sim": "ОЛД"}, "Б": {"m": "s", "say": "б", "w": [["🦋", "бабочка"], ["🍌", "банан"], ["🥁", "барабан"]], "sim": "ВЕЪ"}, "В": {"m": "s", "say": "в", "w": [["🐺", "волк"], ["🍒", "вишня"], ["🚲", "велосипед"]], "sim": "БЕЗ"}, "Г": {"m": "s", "say": "г", "w": [["🍄", "гриб"], ["🎸", "гитара"], ["🍐", "груша"]], "sim": "ТРЛ"}, "Д": {"m": "s", "say": "д", "w": [["🏠", "дом"], ["🌳", "дерево"], ["🦖", "динозавр"]], "sim": "ЛАО"}, "Е": {"m": "s", "say": "е", "w": [["🌲", "ель"], ["🦝", "енот"], ["🦄", "единорог"]], "sim": "БЁС"}, "Ё": {"m": "h", "say": "ё", "w": [["🦔", "ёж"], ["🍯", "мёд"], ["🧊", "лёд"]], "sim": "ЕЖЫ"}, "Ж": {"m": "h", "say": "жжж", "w": [["🦒", "жираф"], ["🪲", "жук"], ["✂️", "ножницы"]], "sim": "ХКШ"}, "З": {"m": "s", "say": "ззз", "w": [["🐰", "заяц"], ["🦓", "зебра"], ["⭐", "звезда"]], "sim": "ВЭЖ"}, "И": {"m": "s", "say": "и", "w": [["🧸", "игрушка"], ["🦃", "индюк"], ["🪡", "иголка"]], "sim": "НПЧ"}, "Й": {"m": "h", "say": "й", "w": [["🧘", "йога"], ["👕", "майка"], ["🫖", "чайник"]], "sim": "ИНЦ"}, "К": {"m": "s", "say": "к", "w": [["🐱", "кот"], ["🐳", "кит"], ["🐄", "корова"]], "sim": "НХЖ"}, "Л": {"m": "s", "say": "ллл", "w": [["🦊", "лиса"], ["🥄", "ложка"], ["⛵", "лодка"]], "sim": "ДПН"}, "М": {"m": "s", "say": "ммм", "w": [["🐻", "мишка"], ["🐭", "мышка"], ["🥛", "молоко"]], "sim": "НПЛ"}, "Н": {"m": "s", "say": "ннн", "w": [["👃", "нос"], ["🧦", "носки"], ["🎵", "ноты"]], "sim": "ИПК"}, "О": {"m": "s", "say": "ооо", "w": [["🐑", "овца"], ["☁️", "облако"], ["🥒", "огурец"]], "sim": "СЭФ"}, "П": {"m": "s", "say": "п", "w": [["🕷️", "паук"], ["🐧", "пингвин"], ["🍅", "помидор"]], "sim": "НГТ"}, "Р": {"m": "s", "say": "ррр", "w": [["🐟", "рыба"], ["🚀", "ракета"], ["🤖", "робот"]], "sim": "ФВБ"}, "С": {"m": "s", "say": "сссс", "w": [["🐘", "слон"], ["🧀", "сыр"], ["☀️", "солнце"]], "sim": "ОЭЕ"}, "Т": {"m": "s", "say": "т", "w": [["🐯", "тигр"], ["🍰", "торт"], ["🚜", "трактор"]], "sim": "ГПН"}, "У": {"m": "s", "say": "ууу", "w": [["🦆", "утка"], ["🐌", "улитка"], ["🎣", "удочка"]], "sim": "ЧХЦ"}, "Ф": {"m": "s", "say": "фффф", "w": [["🚩", "флаг"], ["🔦", "фонарь"], ["🦩", "фламинго"]], "sim": "ЮРО"}, "Х": {"m": "s", "say": "х", "w": [["🍞", "хлеб"], ["🐹", "хомяк"], ["🏒", "хоккей"]], "sim": "ЖКЧ"}, "Ц": {"m": "s", "say": "ц", "w": [["🌸", "цветок"], ["🐥", "цыплёнок"], ["🎪", "цирк"]], "sim": "ЩЧШ"}, "Ч": {"m": "s", "say": "ч", "w": [["🫖", "чайник"], ["⌚", "часы"], ["🐢", "черепаха"]], "sim": "ЦЬУ"}, "Ш": {"m": "s", "say": "шшш", "w": [["🎈", "шар"], ["🧣", "шарф"], ["🍫", "шоколад"]], "sim": "ЩЦЖ"}, "Щ": {"m": "s", "say": "щщщ", "w": [["🪥", "щётка"], ["🐶", "щенок"], ["🛡️", "щит"]], "sim": "ШЦЧ"}, "Ъ": {"m": "h", "say": "", "w": [["🏢", "подъезд"], ["🤗", "объятия"], ["🎬", "съёмка"]], "sim": "ЬЫБ", "nm": "твёрдый знак", "fnd": "Найди твёрдый знак", "intro": "Это твёрдый знак. Он не говорит. Он прячется внутри слов.", "hear": "Найди слова, где спряталась эта буква"}, "Ы": {"m": "h", "say": "ыыы", "w": [["🐟", "рыба"], ["🧀", "сыр"], ["🧼", "мыло"]], "sim": "ЬЪИ"}, "Ь": {"m": "h", "say": "", "w": [["🐴", "конь"], ["🦌", "олень"], ["🧂", "соль"]], "sim": "ЪЫБ", "nm": "мягкий знак", "fnd": "Найди мягкий знак", "intro": "Это мягкий знак. Он не говорит. Он делает звук мягким.", "hear": "Найди слова, где спряталась эта буква"}, "Э": {"m": "s", "say": "эээ", "w": [["📺", "экран"], ["🍦", "эскимо"], ["🏗️", "экскаватор"]], "sim": "ЗСЕ"}, "Ю": {"m": "h", "say": "ю", "w": [["👗", "юбка"], ["🔑", "ключ"], ["🌷", "тюльпан"]], "sim": "ОФЫ"}, "Я": {"m": "s", "say": "я", "w": [["🍎", "яблоко"], ["🥚", "яйцо"], ["🍓", "ягода"]], "sim": "ДРИ"}}, "units": [{"ic": "🌱", "t": "Гласные", "c": "#58cc02", "lessons": [{"t": "letters", "ls": "АО"}, {"t": "letters", "ls": "УИ"}, {"t": "letters", "ls": "ЫЭ"}, {"t": "review", "ls": "АОУИЫЭ"}]}, {"ic": "🌿", "t": "Согласные", "c": "#1cb0f6", "lessons": [{"t": "letters", "ls": "МП"}, {"t": "letters", "ls": "БТ"}, {"t": "letters", "ls": "ДН"}, {"t": "letters", "ls": "К"}, {"t": "review", "ls": "МПБТДНК"}]}, {"ic": "🧩", "t": "Первые слоги", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["МА", "МО", "МУ"]}, {"t": "syl", "syl": ["ПА", "ПО", "ПУ"]}, {"t": "syl", "syl": ["ТА", "ТО", "ТУ"]}, {"t": "syl", "syl": ["НА", "НО", "НУ"]}, {"t": "syl", "syl": ["КА", "КО", "КИ"]}, {"t": "syl", "syl": ["БА", "ДА", "ДО"]}, {"t": "syl", "syl": ["МА", "ПО", "ТУ", "НИ", "КО", "ДА"]}]}, {"ic": "📖", "t": "Первые слова", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["мама", "папа"]}, {"t": "words", "ws": ["кот", "кит", "дом"]}, {"t": "words", "ws": ["мак", "нота", "дым"]}, {"t": "words", "ws": ["банан", "бант", "кино"]}]}, {"ic": "🍄", "t": "Ещё согласные", "c": "#ff4b4b", "lessons": [{"t": "letters", "ls": "ГВ"}, {"t": "letters", "ls": "ХФ"}, {"t": "letters", "ls": "СЗ"}, {"t": "letters", "ls": "ЛР"}, {"t": "letters", "ls": "ЖШ"}, {"t": "letters", "ls": "ЧЩ"}, {"t": "letters", "ls": "Ц"}, {"t": "review", "ls": "ГВХФСЗЛРЖШЧЩЦ"}]}, {"ic": "🧩", "t": "Слоги 2", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["СА", "СО", "СУ"]}, {"t": "syl", "syl": ["ЛА", "ЛО", "ЛУ"]}, {"t": "syl", "syl": ["РА", "РО", "РЫ"]}, {"t": "syl", "syl": ["ВА", "ВО", "ВУ"]}, {"t": "syl", "syl": ["ША", "ШУ", "ШИ"]}, {"t": "syl", "syl": ["ЗА", "ЗО", "ГУ"]}, {"t": "syl", "syl": ["ФА", "ХО", "ЖУ"]}]}, {"ic": "📖", "t": "Слова 2", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["сок", "сыр", "слон"]}, {"t": "words", "ws": ["лук", "шар", "жук"]}, {"t": "words", "ws": ["рыба", "волк", "лиса"]}, {"t": "words", "ws": ["гриб", "зуб", "сумка"]}, {"t": "words", "ws": ["шарф", "мышка", "торт"]}]}, {"ic": "🌈", "t": "Особые буквы", "c": "#00cd9c", "lessons": [{"t": "letters", "ls": "ЕЁ"}, {"t": "letters", "ls": "ЮЯ"}, {"t": "letters", "ls": "Й"}, {"t": "letters", "ls": "ЬЪ"}, {"t": "review", "ls": "ЕЁЮЯЙЬЪ"}]}, {"ic": "🏆", "t": "Слова 3", "c": "#ffc800", "lessons": [{"t": "words", "ws": ["ёж", "ель", "ёлка"]}, {"t": "words", "ws": ["юбка", "яйцо", "ягода"]}, {"t": "words", "ws": ["яблоко", "конь", "соль"]}, {"t": "words", "ws": ["чай", "зебра", "кролик"]}]}], "words": {"мама": "👩", "папа": "👨", "кот": "🐱", "кит": "🐳", "дом": "🏠", "мак": "🌺", "нота": "🎵", "дым": "💨", "банан": "🍌", "бант": "🎀", "кино": "🎬", "сок": "🧃", "сыр": "🧀", "слон": "🐘", "лук": "🧅", "шар": "🎈", "жук": "🪲", "рыба": "🐟", "волк": "🐺", "лиса": "🦊", "гриб": "🍄", "зуб": "🦷", "сумка": "👜", "шарф": "🧣", "мышка": "🐭", "торт": "🍰", "ёж": "🦔", "ель": "🌲", "ёлка": "🎄", "юбка": "👗", "яйцо": "🥚", "ягода": "🍓", "яблоко": "🍎", "конь": "🐴", "соль": "🧂", "чай": "🍵", "зебра": "🦓", "кролик": "🐰"}};
-const APP_VERSION='1.3.1',APP_DATE='15.12.2026';
+const APP_VERSION='1.6.0',APP_DATE='15.12.2026';
 const LET=D.letters, WORDS=D.words, UNITS=D.units;
 const LESSONS=[];UNITS.forEach((u,ui)=>u.lessons.forEach(L=>{L.id=LESSONS.length;L.unit=ui;LESSONS.push(L)}));
 const KNOWN=[];{const k=[];LESSONS.forEach(L=>{if(L.t==='letters')L.ls.split('').forEach(c=>k.push(c));KNOWN.push(k.slice())})}
@@ -287,7 +316,7 @@ const KEY='abc-path',SKEY='abc-set',VER=2,mem={};let storageOk=true;
 try{localStorage.setItem('abc-test','1');localStorage.removeItem('abc-test')}catch(e){storageOk=false}
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);if(v!==null){const o=JSON.parse(v);if(o!==null&&o!==undefined)return o}}catch(e){}return mem[k]!==undefined?mem[k]:d};
 const lsSet=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){storageOk=false;return false}};
-const freshP=()=>({v:VER,done:{},xp:0,streak:0,last:'',err:{},errx:{},days:[],best:0,saved:0,wd:{worn:[],seen:[]}});
+const freshP=()=>({v:VER,done:{},xp:0,streak:0,last:'',err:{},errx:{},daily:null,dn:0,days:[],best:0,saved:0,wd:{worn:[],seen:[]}});
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const num=(x,d=0)=>Number.isFinite(+x)&&+x>=0?+x:d;
 function sanitizeP(o){
@@ -295,15 +324,17 @@ function sanitizeP(o){
   if(o.done&&typeof o.done==='object')Object.keys(o.done).forEach(k=>{const id=+k,s=Math.round(+o.done[k]);if(Number.isInteger(id)&&id>=0&&id<LESSONS.length&&s>=1&&s<=3)p.done[id]=s});
   p.xp=num(o.xp);p.streak=num(o.streak);p.best=num(o.best);p.last=isDate(o.last)?o.last:'';p.saved=num(o.saved);
   if(o.err&&typeof o.err==='object')Object.keys(o.err).forEach(k=>{if(k.length===1)p.err[k]=num(o.err[k])});
+  p.dn=num(o.dn);if(o.daily&&typeof o.daily==='object'&&isDate(o.daily.d)&&typeof o.daily.l==='string'&&LET[o.daily.l])p.daily={d:o.daily.d,l:o.daily.l,done:!!o.daily.done};
   if(o.errx&&typeof o.errx==='object')Object.keys(o.errx).forEach(k=>{if(/^[sw]:\S{1,24}$/.test(k))p.errx[k]=Math.min(num(o.errx[k]),99)});
   if(Array.isArray(o.days))p.days=[...new Set(o.days.filter(isDate))].sort().slice(-180);
   else if(p.last&&p.streak>0){for(let i=0;i<p.streak;i++)p.days.push(new Date(new Date(p.last+'T12:00:00').getTime()-i*864e5).toLocaleDateString('sv'));p.days.sort()}
   if(o.wd&&typeof o.wd==='object'){const ok=a=>Array.isArray(a)?[...new Set(a.filter(id=>ITEMS.some(it=>it.id===id)))]:[];p.wd={worn:ok(o.wd.worn),seen:ok(o.wd.seen)}}
   p.best=Math.max(p.best,p.streak);return p;
 }
+function cleanName(n){const s=String(n||'').replace(/[^A-Za-zА-Яа-яЁё\- ]/g,'').replace(/\s+/g,' ').trim().slice(0,20);return s?s.charAt(0).toUpperCase()+s.slice(1):''}
 function sanitizeSet(o){
   const s=Object.assign({limit:15,unlock:false,voice:'',rate:.85,pitch:1.1,files:false,tts:{}},o&&typeof o==='object'?o:{});
-  s.limit=[0,10,15,20].includes(+s.limit)?+s.limit:15;s.unlock=!!s.unlock;s.files=!!s.files;s.voice=String(s.voice||'');
+  s.name=cleanName(s.name);s.nameAsked=!!s.nameAsked;s.limit=[0,10,15,20].includes(+s.limit)?+s.limit:15;s.unlock=!!s.unlock;s.files=!!s.files;s.voice=String(s.voice||'');
   s.rate=Math.min(1.2,Math.max(.5,+s.rate||.85));s.pitch=Math.min(1.5,Math.max(.7,+s.pitch||1.1));
   if(!s.tts||typeof s.tts!=='object')s.tts={};return s;
 }
@@ -349,7 +380,7 @@ const PH={hello:'Привет! Давай учить буквы',locked:'Сна�
   what_first_letter:'С какой буквы начинается слово?',what_hidden_letter:'Какая буква спряталась в слове?',
   find_pairs:'Найди пары: букву и картинку',try_again_short:'Попробуй ещё',trace:'Проведи пальцем по точкам',
   syl_intro:'Буквы дружат и становятся слогом. Нажми на слог',
-  wd_new:'Смотри, что нашла лиса!',wd_nice:'Красиво!',wd_locked:'Этот предмет откроется позже'};
+  daily_done:'Задание дня выполнено!',wd_new:'Смотри, что нашла лиса!',wd_nice:'Красиво!',wd_locked:'Этот предмет откроется позже'};
 const pp=id=>[PH[id],'phrase_'+id];
 const Pn=l=>[NAME[l],'name_'+lk(l)],Pl=l=>[LET[l].say||NAME[l],'sound_'+lk(l)],Pw=w=>[w,'word_'+tr(w)],Ps=s=>[s.toLowerCase(),'syl_'+tr(s)];
 const WORDSET=new Set([...Object.keys(WORDS),...Object.values(LET).flatMap(a=>a.w.map(x=>x[1]))]);
@@ -436,13 +467,13 @@ function askAdult(onOk){
     else{const bx=d.querySelector('.gbox');bx.animate([{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:260});setTimeout(()=>{d.remove();askAdult(onOk)},280)}
   };
 }
-function home(){
+function home(u){
   sess++;clearTimers();const cur=currentId();let n=0;
-  let h=`<div class="top"><div><button class="round" id="gear" title="Для взрослых" aria-label="Для взрослых">⚙️</button></div>
+  let h=`<div class="top"><div><button class="round" id="gear" title="Для взрослых" aria-label="Для взрослых">⚙️</button><button class="round" id="mapbtn" aria-label="Карта">🗺️</button></div>
   <div><button class="pill" id="stk">${flameSVG(streakNow()>0?'':'off')}${streakNow()}</button><span class="pill">⭐ ${P.xp}</span></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
-  <div class="stage" style="justify-content:flex-start"><div class="scroll" id="sc">`;
+  <div class="stage" style="justify-content:flex-start"><div class="scroll" id="sc">${dailyCard()}`;
   UNITS.forEach(u=>{
-    h+=`<div class="ub" style="--c:${u.c}"><span class="ubi">${u.ic}</span><span>${u.t}</span></div><div class="path" style="--c:${u.c}">`;
+    h+=`<div class="ub" data-u="${UNITS.indexOf(u)}" style="--c:${u.c}"><span class="ubi">${u.ic}</span><span>${u.t}</span></div><div class="path" style="--c:${u.c}">`;
     u.lessons.forEach(L=>{
       const o=Math.round(Math.sin(n*1.0)*13),dc=DEC[n%DEC.length];n++;
       const done=P.done[L.id],ok=unlocked(L.id);
@@ -456,11 +487,15 @@ function home(){
   const hasNew=ITEMS.some(it=>itemOwned(it)&&!P.wd.seen.includes(it.id));
   app.insertAdjacentHTML('beforeend',`<button class="wbtn" id="wbtn" aria-label="Гардероб">${foxSVG()}${hasNew?'<i class="nd">!</i>':''}</button>`);
   document.getElementById('wbtn').onclick=wardrobeScreen;
+  app.insertAdjacentHTML('beforeend','<button class="abtn" id="abtn" aria-label="Азбука">🔤</button>');document.getElementById('abtn').onclick=azbukaScreen;
   if(practiceReady()){app.insertAdjacentHTML('beforeend','<button class="rbtn" id="rbtn" aria-label="Повторение">🔁</button>');document.getElementById('rbtn').onclick=runPractice}
   app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const id=+b.dataset.id;if(!unlocked(id)){b.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:250});sayParts([pp('locked')]);return}runLesson(id)});
   const g=document.getElementById('gear');
   g.onclick=()=>askAdult(parentScreen);
-  const c=app.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'});
+  const dc=document.getElementById('daily');if(dc)dc.onclick=()=>{const d=getDaily();if(d&&!d.done)runDaily();else{dc.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:300});sayParts([pp('daily_done')])}};
+  document.getElementById('mapbtn').onclick=mapScreen;
+  const c=app.querySelector('.node.cur'),tu=typeof u==='number'?app.querySelector('.ub[data-u="'+u+'"]'):null;
+  if(tu)tu.scrollIntoView({block:'start'});else if(c)c.scrollIntoView({block:'center'});
 }
 
 /* ---------- построение очередей упражнений ---------- */
@@ -501,6 +536,7 @@ function buildQueue(L,kn){
 }
 
 /* ---------- каркас урока ---------- */
+const namePart=()=>set.name?[[set.name+'!',null]]:[];
 const PRID=['praise_1','praise_2','praise_3','praise_4','praise_5'],ENID=['enc_1','enc_2','enc_3','enc_4'];
 let combo=0;
 let fbEl=null,pf=null;
@@ -519,7 +555,7 @@ function feedback(r){
     fbEl.innerHTML=`<span class="fi">${foxSVG(big?'cheer':ok?'happy':'sad')}</span><div class="ft">${ok?msg:'Вот так:'}${!ok&&r.reveal?`<span class="rv">${r.reveal}</span>`:''}</div><button class="go">➜</button>`;
     void fbEl.offsetWidth;fbEl.classList.add('show');
     react(big?'cheer':ok?'happy':'sad',1600);
-    sayParts([pp(pid),r.after?afterPart(r.after):null]);
+    sayParts([...(big?namePart():[]),pp(pid),r.after?afterPart(r.after):null]);
     let t;const go=()=>{clearTimeout(t);fbEl.classList.remove('show');setTimeout(res,180)};
     fbEl.querySelector('.go').onclick=go;
     if(ok)t=setTimeout(go,1700);
@@ -567,9 +603,9 @@ function finish(id,mist){
   save();
   const nx=id+1<LESSONS.length;
   const gifts=ITEMS.filter(it=>itemOwned(it)&&!P.wd.seen.includes(it.id));
-  app.innerHTML=`<div class="top"><div></div><div></div><div></div></div><div class="stage"><div class="fox">${foxSVG(stars>=2?'cheer':'happy')}</div><div class="say">Урок пройден!</div><div class="stars">${'⭐'.repeat(stars)}</div><div class="pill">+${10+stars*5} ⭐</div>${newDay?`<div class="pill pop">${flameSVG()}<span id="sn2">${P.streak}</span> ${dayWord(P.streak)} подряд!</div>`:''}
+  app.innerHTML=`<div class="top"><div></div><div></div><div></div></div><div class="stage"><div class="fox">${foxSVG(stars>=2?'cheer':'happy')}</div><div class="say">Урок пройден${set.name?', '+set.name:''}!</div><div class="stars">${'⭐'.repeat(stars)}</div><div class="pill">+${10+stars*5} ⭐</div>${newDay?`<div class="pill pop">${flameSVG()}<span id="sn2">${P.streak}</span> ${dayWord(P.streak)} подряд!</div>`:''}
   <div class="rowb"><button class="go alt" id="h2">🏠</button>${gifts.length?'<button class="go gift" id="gf">🎁</button>':''}${nx?'<button class="go" id="nx">➜</button>':''}</div></div>`;
-  confetti(18);sayParts([pp('lesson_done')]);if(newDay)countUp('sn2',Math.max(P.streak-1,0),P.streak,700);
+  confetti(18);sayParts([...namePart(),pp('lesson_done')]);if(newDay)countUp('sn2',Math.max(P.streak-1,0),P.streak,700);
   document.getElementById('h2').onclick=home;
   const b=document.getElementById('nx');if(b)b.onclick=()=>runLesson(id+1);
   const gf=document.getElementById('gf');if(gf)gf.onclick=()=>giftScreen(gifts,0,()=>nx?runLesson(id+1):home());
@@ -594,21 +630,84 @@ function buildPractice(){
   if(ws.length>=3)[...ws].sort((a,b)=>(ex('w:'+b)-ex('w:'+a))+rnd()).slice(0,2).forEach((w,i)=>q.push(E(i?'wr':'wl',{w,allW:ws})));
   return shuffle(q);
 }
-async function runPractice(){
+async function playQueue(q,color,fin){
   const tok=++sess;combo=0;clearTimers();P.errx=P.errx||{};
-  let q=buildPractice(),total=q.length,done=0,mist=0;
-  app.style.setProperty('--th','#ce82ff');shell();const live=()=>tok===sess;
+  let total=q.length,done=0,mist=0;
+  app.style.setProperty('--th',color);shell();const live=()=>tok===sess;
   const bump=(e,d)=>{if(e.l)P.err[e.l]=Math.max(0,(P.err[e.l]||0)+d);else if(e.s||e.w){const k=e.s?'s:'+e.s:'w:'+e.w;P.errx[k]=Math.max(0,(P.errx[k]||0)+d)}};
   while(q.length){
     pf.style.width=(done/total*100)+'%';
     const e=q.shift();const r=await EX[e.k](e);if(!live())return;
     if(!r.silent){await feedback(r);if(!live())return}
-    if(r.ok){done++;if(!e.tries)bump(e,-1)}
+    if(r.ok){done++;if(!e.tries&&!r.silent)bump(e,-1)}
     else{mist++;if(!e.tries)bump(e,1);const t=(e.tries||0)+1;if(t>=3)done++;else{q.push(Object.assign({},e,{tries:t}));total++}}
     save();
   }
   pf.style.width='100%';await wait(400);if(!live())return;
-  finishPractice(mist);
+  fin(mist);
+}
+const runPractice=()=>playQueue(buildPractice(),'#ce82ff',finishPractice);
+function touchDay(){
+  const newDay=P.last!==today();
+  if(newDay){P.streak=(P.last===yest())?P.streak+1:1;P.last=today()}
+  if(!P.days.includes(today()))P.days.push(today());
+  P.days=P.days.slice(-180);P.best=Math.max(P.best||0,P.streak);
+  return newDay;
+}
+/* ---------- задание дня ---------- */
+function getDaily(){
+  const ls=learned().ls;if(ls.length<3)return null;
+  if(!(P.daily&&P.daily.d===today())){
+    const h=[...today()].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);
+    const c=ls.filter(l=>!P.daily||l!==P.daily.l),pool=c.length?c:ls;
+    P.daily={d:today(),l:pool[Math.abs(h)%pool.length],done:false};save();
+  }
+  return P.daily;
+}
+function runDaily(){
+  const dl=getDaily();if(!dl||dl.done)return;
+  const l=dl.l,kn=learned().ls;
+  playQueue([E('introL',{l}),E('lp',{l,kn,hard:kn.length>=4?1:0}),E('pbl',{l}),E('lbp',{l,kn}),E('pbl',{l}),E('trace',{l})],'#ffc800',finishDaily);
+}
+function finishDaily(mist){
+  const stars=mist<=1?3:mist<=4?2:1,gain=20;
+  P.xp+=gain;P.dn=(P.dn||0)+1;if(P.daily)P.daily.done=true;
+  const newDay=touchDay();save();
+  const gifts=ITEMS.filter(it=>itemOwned(it)&&!P.wd.seen.includes(it.id));
+  app.innerHTML=`<div class="top"><div></div><div></div><div></div></div><div class="stage"><div class="fox">${foxSVG('cheer')}</div><div class="say">🎯 Задание дня выполнено${set.name?', '+set.name:''}!</div><div class="stars">${'⭐'.repeat(stars)}</div><div class="pill">+${gain} ⭐</div>${newDay?`<div class="pill pop">${flameSVG()}<span id="sn2">${P.streak}</span> ${dayWord(P.streak)} подряд!</div>`:''}
+  <div class="rowb"><button class="go alt" id="h2">🏠</button>${gifts.length?'<button class="go gift" id="gf">🎁</button>':''}</div></div>`;
+  confetti(24);sayParts([...namePart(),pp('daily_done')]);if(newDay)countUp('sn2',Math.max(P.streak-1,0),P.streak,700);
+  document.getElementById('h2').onclick=home;
+  const gf=document.getElementById('gf');if(gf)gf.onclick=()=>giftScreen(gifts,0,home);
+}
+function dailyCard(){
+  const dl=getDaily();if(!dl)return '';
+  return `<button class="dcard ${dl.done?'done':''}" id="daily"><span class="dl">${dl.l}</span><span class="dt">🎯 Задание дня</span><span class="dst">${dl.done?'✅':'▶'}</span></button>`;
+}
+/* ---------- карта леса ---------- */
+function mapScreen(){
+  sess++;clearTimers();stopSpeech();
+  const n=UNITS.length,STEP=150,H=(n+1)*STEP+40,XS=[24,62,30,66,26,62,34,64,40];
+  const st=UNITS.map(u=>{const d=u.lessons.filter(L=>P.done[L.id]).length;return{d,t:u.lessons.length,done:d===u.lessons.length,lock:!unlocked(u.lessons[0].id)}});
+  const cur=st.findIndex(s=>!s.done);
+  const pts=UNITS.map((u,i)=>[XS[i%XS.length],H-(i+1)*STEP+20]);
+  let path='M '+pts[0][0]+' '+(H-20);
+  pts.forEach((p,i)=>{const q=i?pts[i-1]:[pts[0][0],H-20],ym=(q[1]+p[1])/2;path+=` C ${q[0]} ${ym}, ${p[0]} ${ym}, ${p[0]} ${p[1]}`});
+  const deco=['🌲','🌳','🍄','🌸','🦋','🌲','🐿️','🌼','🌳','🍄','🌲','🦔','🌸','🌳','🌲','🌼'].map((e,i)=>`<i class="mdc" style="left:${i%2?82+(i%3)*4:3+(i%3)*4}%;top:${(i*H/16+40)|0}px;font-size:${28+(i%4)*8}px">${e}</i>`).join('');
+  app.innerHTML=`<div class="top"><div><button class="round" id="back">🏠</button></div><div></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
+  <div class="stage" style="justify-content:flex-start;padding:0"><div class="mapwrap" id="mw"><div class="fmap" style="height:${H}px">
+  <svg class="mpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 16" vector-effect="non-scaling-stroke" opacity=".9"/></svg>${deco}
+  <i class="mgoal" style="left:50%;top:${STEP/2-10}px">🏡</i>`+
+  UNITS.map((u,i)=>{const s=st[i],p=pts[i];return `<button class="mnode ${s.done?'done':''} ${s.lock?'lock':''} ${i===cur?'cur':''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}px;--c:${u.c}"><span class="mi">${u.ic}</span><span class="mp">${s.done?'✓':s.d+'/'+s.t}</span><span class="mt">${u.t}</span>${s.lock?'<i class="mlk">🔒</i>':''}${i===cur?`<span class="mfox">${foxSVG()}</span>`:''}</button>`}).join('')+`</div></div></div>`;
+  bindSnd();document.getElementById('back').onclick=home;
+  app.querySelectorAll('.mnode').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,u=UNITS[i];
+    if(st[i].lock){b.animate([{transform:'translate(-50%,-50%) translateX(-8px)'},{transform:'translate(-50%,-50%) translateX(8px)'},{transform:'translate(-50%,-50%)'}],{duration:250});sayParts([pp('locked')]);return}
+    const L=u.lessons.find(x=>!P.done[x.id]&&unlocked(x.id));
+    if(L)runLesson(L.id);else home(i);
+  });
+  const mw=document.getElementById('mw'),tgt=cur<0?0:pts[cur][1];
+  mw.scrollTop=Math.max(0,tgt-mw.clientHeight/2);
 }
 function finishPractice(mist){
   const stars=mist<=1?3:mist<=4?2:1,gain=5+stars*5;
@@ -619,12 +718,36 @@ function finishPractice(mist){
   P.days=P.days.slice(-180);P.best=Math.max(P.best||0,P.streak);
   save();
   const gifts=ITEMS.filter(it=>itemOwned(it)&&!P.wd.seen.includes(it.id));
-  app.innerHTML=`<div class="top"><div></div><div></div><div></div></div><div class="stage"><div class="fox">${foxSVG(stars>=2?'cheer':'happy')}</div><div class="say">Повторили!</div><div class="stars">${'⭐'.repeat(stars)}</div><div class="pill">+${gain} ⭐</div>${newDay?`<div class="pill pop">${flameSVG()}<span id="sn2">${P.streak}</span> ${dayWord(P.streak)} подряд!</div>`:''}
+  app.innerHTML=`<div class="top"><div></div><div></div><div></div></div><div class="stage"><div class="fox">${foxSVG(stars>=2?'cheer':'happy')}</div><div class="say">Повторили${set.name?', '+set.name:''}!</div><div class="stars">${'⭐'.repeat(stars)}</div><div class="pill">+${gain} ⭐</div>${newDay?`<div class="pill pop">${flameSVG()}<span id="sn2">${P.streak}</span> ${dayWord(P.streak)} подряд!</div>`:''}
   <div class="rowb"><button class="go alt" id="h2">🏠</button>${gifts.length?'<button class="go gift" id="gf">🎁</button>':''}<button class="go" id="again">🔁</button></div></div>`;
-  confetti(18);sayParts([pp('lesson_done')]);if(newDay)countUp('sn2',Math.max(P.streak-1,0),P.streak,700);
+  confetti(18);sayParts([...namePart(),pp('lesson_done')]);if(newDay)countUp('sn2',Math.max(P.streak-1,0),P.streak,700);
   document.getElementById('h2').onclick=home;
   document.getElementById('again').onclick=runPractice;
   const gf=document.getElementById('gf');if(gf)gf.onclick=()=>giftScreen(gifts,0,home);
+}
+/* ---------- свободная азбука ---------- */
+const VOWELS='АЕЁИОУЫЭЮЯ';
+const azKind=l=>VOWELS.includes(l)?'v':'ЪЬ'.includes(l)?'s':'c';
+function azbukaScreen(){
+  sess++;clearTimers();stopSpeech();
+  app.innerHTML=`<div class="top"><div><button class="round" id="back">🏠</button></div><div></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
+  <div class="stage" style="justify-content:flex-start"><div class="azgrid">${ORDER_ALL.map(l=>`<button class="atile ${azKind(l)}" data-l="${l}">${l}<small>${l.toLowerCase()}</small></button>`).join('')}</div></div>`;
+  bindSnd();document.getElementById('back').onclick=home;
+  app.querySelectorAll('.atile').forEach(b=>b.onclick=()=>azbukaLetter(b.dataset.l));
+}
+function azbukaLetter(l,speak=true){
+  sess++;clearTimers();
+  const A=LET[l],i=ORDER_ALL.indexOf(l),n=ORDER_ALL.length;
+  app.innerHTML=`<div class="top"><div><button class="round" id="back">🔤</button></div><div></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
+  <div class="stage"><div class="intro"><div class="big azbig ${azKind(l)}" id="bl">${l} ${l.toLowerCase()}</div><div class="cards">`+A.w.map(w=>`<button class="card" data-w="${w[1]}">${w[0]}<small>${w[1]}</small></button>`).join('')+`</div></div>
+  <div class="rowb"><button class="go alt" id="pv">◀</button><button class="go" id="nx">▶</button></div></div>`;
+  bindSnd();
+  const talk=()=>sayParts(l==='Ъ'?[pp('intro_hard')]:l==='Ь'?[pp('intro_soft')]:[pp('this_letter'),Pn(l),pp('sound_is'),Pl(l),pp('like_in_word'),Pw(A.w[0][1])]);
+  document.getElementById('bl').onclick=talk;if(speak)talk();
+  app.querySelectorAll('.card').forEach(c=>c.onclick=()=>{sayW(c.dataset.w);c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop')});
+  document.getElementById('back').onclick=azbukaScreen;
+  document.getElementById('pv').onclick=()=>azbukaLetter(ORDER_ALL[(i+n-1)%n]);
+  document.getElementById('nx').onclick=()=>azbukaLetter(ORDER_ALL[(i+1)%n]);
 }
 function wearItem(it,on){
   const w=wornList().filter(id=>{const o=ITEMS.find(x=>x.id===id);return o.slot!==it.slot&&id!==it.id});
@@ -910,6 +1033,7 @@ function parentScreen(){
   <div>${weak.length?'Чаще всего ошибки в буквах: <b>'+weak.join(' ')+'</b>. Они чаще попадают в повторения.':'Пока всё идёт хорошо.'}</div>
   <div>Время игры до перерыва:</div><div class="rowb">`+[10,15,20,0].map(m=>`<button class="btn ${set.limit===m?'sel':''}" data-m="${m}">${m?m+' мин':'без лимита'}</button>`).join('')+`</div>
   <button class="btn ${set.unlock?'sel':''}" id="unl">${set.unlock?'Все уроки открыты':'Открыть все уроки'}</button>
+  <label>Имя малыша: <input id="cname" maxlength="20" autocomplete="off" placeholder="не задано" value="${set.name}" style="font:inherit;font-weight:700;padding:8px 12px;border-radius:12px;border:2px solid #cfe3f7;width:min(60vw,220px)"></label>
   <h3 style="margin:6px 0 0">Озвучка</h3>
   <div>${voices.length?'Русских голосов на устройстве: '+voices.length:'Русский голос не найден. На Android: Настройки → Язык и ввод → Синтез речи, установите русский язык.'}</div>
   <select id="vsel" class="btn" style="max-width:90vw"><option value="">Голос: автоматически${bestVoice()?' ('+bestVoice().name+')':''}</option>${voices.map(v=>`<option value="${v.voiceURI}" ${set.voice===v.voiceURI?'selected':''}>${v.name} (${v.lang})</option>`).join('')}</select>
@@ -924,6 +1048,7 @@ function parentScreen(){
   <div style="opacity:.6;font-size:13px;margin-top:6px">Азбука-лес · версия ${APP_VERSION} · ${APP_DATE}</div></div>`;
   document.getElementById('back').onclick=home;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{set.limit=+b.dataset.m;lsSet('abc-set',set);playMs=0;parentScreen()});
+  document.getElementById('cname').onchange=e=>{set.name=cleanName(e.target.value);e.target.value=set.name;set.nameAsked=true;lsSet('abc-set',set)};
   document.getElementById('vsel').onchange=e=>{set.voice=e.target.value;lsSet('abc-set',set)};
   document.getElementById('rate').onchange=e=>{set.rate=+e.target.value;lsSet('abc-set',set)};
   document.getElementById('pitch').onchange=e=>{set.pitch=+e.target.value;lsSet('abc-set',set)};
@@ -973,9 +1098,18 @@ function restScreen(){
 }
 
 /* ---------- старт ---------- */
-app.innerHTML=`<div class="stage splash">`+[['А','8%','12%','#ff6a3d','0s'],['Б','80%','10%','#1cb0f6','1s'],['В','14%','62%','#ce82ff','2s'],['Я','84%','58%','#58cc02','.5s'],['О','46%','6%','#ffc800','1.5s'],['М','70%','78%','#ff4b4b','2.5s'],['Т','24%','82%','#00cd9c','3s']].map(a=>`<i class="fl" style="--x:${a[1]};--y:${a[2]};--c:${a[3]};--d:${a[4]}">${a[0]}</i>`).join('')+`<div class="fox">${foxSVG()}</div><h1>Азбука-лес</h1><button class="go" id="start">▶</button></div>`;
+app.innerHTML=`<div class="stage splash">`+[['А','8%','12%','#ff6a3d','0s'],['Б','80%','10%','#1cb0f6','1s'],['В','14%','62%','#ce82ff','2s'],['Я','84%','58%','#58cc02','.5s'],['О','46%','6%','#ffc800','1.5s'],['М','70%','78%','#ff4b4b','2.5s'],['Т','24%','82%','#00cd9c','3s']].map(a=>`<i class="fl" style="--x:${a[1]};--y:${a[2]};--c:${a[3]};--d:${a[4]}">${a[0]}</i>`).join('')+`<div class="fox">${foxSVG()}</div><h1>Азбука-лес</h1>${set.name?`<div class="say">Привет, ${set.name}!</div>`:''}<button class="go" id="start">▶</button></div>`;
 setTimeout(()=>{loadVoices();const st=document.querySelector('.stage');if(!voices.length&&st&&document.getElementById('start')){const n=document.createElement('div');n.className='say';n.style.fontSize='14px';n.textContent='На устройстве нет русского голоса. Взрослому: раздел ⚙️ → Озвучка.';st.appendChild(n)}},1200);
-document.getElementById('start').onclick=()=>{started=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}sayParts([pp('hello')]);home()};
+document.getElementById('start').onclick=()=>{started=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}const go=()=>{sayParts([...namePart(),pp('hello')]);home()};
+  if(set.nameAsked)go();else nameScreen(go)};
+function nameScreen(done){
+  app.innerHTML=`<div class="top"><div></div><div></div><div></div></div><div class="stage"><div class="fox">${foxSVG()}</div><div class="say">Как зовут малыша?</div><div style="opacity:.7;font-size:14px">Для взрослых: лиса будет называть ребёнка по имени</div>
+  <input id="nm" maxlength="20" autocomplete="off" placeholder="Имя" style="font:inherit;font-weight:800;font-size:24px;text-align:center;padding:12px 16px;border-radius:16px;border:3px solid #cfe3f7;width:min(86vw,320px)">
+  <div class="rowb"><button class="btn sel" id="nok">Сохранить</button><button class="btn" id="nskip">Пропустить</button></div></div>`;
+  const fin=n=>{set.name=cleanName(n);set.nameAsked=true;lsSet('abc-set',set);done()};
+  document.getElementById('nok').onclick=()=>fin(document.getElementById('nm').value);
+  document.getElementById('nskip').onclick=()=>fin('');
+}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
