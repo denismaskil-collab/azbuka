@@ -1,4 +1,4 @@
-const C='abc-v12',AC='abc-audio';
+const C='abc-v13',AC='abc-audio';
 const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
