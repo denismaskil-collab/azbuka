@@ -336,6 +336,8 @@ canvas{border:3px solid #fff;box-shadow:0 8px 0 #c9d9e6,0 14px 22px #1a3a5a22;ba
 .cd b{position:absolute;font-size:20px;inset:0;display:flex;align-items:center;justify-content:center}
 .cd.on span{position:absolute;left:3px;top:1px;font-size:10px}
 .wsum{display:flex;flex-direction:column;gap:6px;align-items:center}
+.hills{position:fixed;left:-10%;right:-10%;bottom:0;height:16vh;pointer-events:none;z-index:6;background:radial-gradient(ellipse 60% 100% at 20% 100%,#a8dd7a 0,#a8dd7a 70%,#0000 71%),radial-gradient(ellipse 55% 85% at 75% 100%,#8fd05f 0,#8fd05f 70%,#0000 71%),radial-gradient(ellipse 40% 55% at 48% 100%,#99d66a 0,#99d66a 70%,#0000 71%)}
+.stage>.scroll{padding-bottom:calc(16vh + 56px)}
 </style>
 </head>
 <body>
@@ -550,7 +552,7 @@ function home(u){
     });
     h+=`</div>`;
   });
-  app.innerHTML=h+`</div></div>`;bindSnd();document.getElementById('stk').onclick=streakScreen;
+  app.innerHTML=h+`</div><div class="hills"></div></div>`;bindSnd();document.getElementById('stk').onclick=streakScreen;
   const hasNew=ITEMS.some(it=>itemOwned(it)&&!P.wd.seen.includes(it.id));
   app.insertAdjacentHTML('beforeend',`<button class="wbtn" id="wbtn" aria-label="Гардероб">${foxSVG()}${hasNew?'<i class="nd">!</i>':''}</button>`);
   document.getElementById('wbtn').onclick=wardrobeScreen;
