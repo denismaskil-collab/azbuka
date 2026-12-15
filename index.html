@@ -382,13 +382,41 @@ canvas{border:3px solid #fff;box-shadow:0 8px 0 #c9d9e6,0 14px 22px #1a3a5a22;ba
 @keyframes gpop{0%,100%{transform:scale(1)}40%{transform:scale(1.3) rotate(-8deg)}70%{transform:scale(.95)}}
 .trail{font-size:clamp(26px,6vmin,40px);min-height:1.3em;letter-spacing:6px}
 .grid .card.dim{opacity:.35}
+.clapb{font-size:clamp(60px,16vmin,110px);width:clamp(110px,28vmin,190px);height:clamp(110px,28vmin,190px);border-radius:50%;border:4px solid #fff;background:linear-gradient(180deg,#ffe36b,#ffb800);box-shadow:0 8px 0 #c98f00,0 14px 20px #0003;cursor:pointer;padding:0}
+.clapb:active{transform:translateY(6px);box-shadow:0 2px 0 #c98f00}
+.clapdots{min-height:1.4em;font-size:clamp(28px,7vmin,44px);letter-spacing:6px;color:#ff9600}
+.room{position:relative;width:min(94vw,620px,calc(48vh*1.333));aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#ffe9c7 0 62%,#c98f55 62% 100%);border:5px solid #fff;box-shadow:0 8px 0 #d9b97f,0 14px 24px #0003;margin-top:6px}
+.rfox{position:absolute;left:42%;top:30%;width:16%;pointer-events:none}.rfox .foxs{width:100%}
+.slot{position:absolute;width:19%;aspect-ratio:1;border-radius:20px;border:3px dashed #ffffffcc;background:#ffffff55;font-size:clamp(26px,7vmin,50px);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:#fff}
+.slot.on{border-color:transparent;background:none;font-size:clamp(38px,11vmin,78px)}.slot.sel{border:3px solid #ffc800;background:#ffffff88}
+.picker{width:min(94vw,620px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0}
+.ptitle{font-weight:900;font-size:clamp(18px,4vmin,26px);color:#7a4b00}
+.pvs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pv{min-width:clamp(70px,16vmin,100px);padding:8px;border-radius:18px;border:3px solid #fff;background:#fff;box-shadow:0 4px 0 #cfd8e0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit}
+.pv span{font-size:clamp(34px,9vmin,56px);line-height:1}.pv small{font-weight:900;color:#ff9600;font-size:clamp(13px,2.6vmin,18px)}
+.pv.own small{color:#3a7a00}.pv.sel{border-color:#58cc02;background:#eaffd6}
+.albgrid{grid-template-columns:repeat(4,1fr)}@media (min-width:700px){.albgrid{grid-template-columns:repeat(6,1fr)}}
+.stk{border-radius:18px;border:3px solid #fff;background:#eef2f6;box-shadow:0 4px 0 #cdd7e0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#8a96a3;font-family:inherit}
+.stk span{font-size:clamp(34px,8vmin,54px);line-height:1}.stk small{font-weight:800;font-size:clamp(10px,2.2vmin,14px)}
+.stk.on{background:linear-gradient(180deg,#fff,#fff6d8);box-shadow:0 4px 0 #e0a800;color:#7a4b00}
+.stk.hop{animation:hopx .5s}@keyframes hopx{40%{transform:translateY(-10px) rotate(-6deg)}}
+.rep-st{overflow-y:auto}.repbox{width:min(94vw,560px);background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 6px 0 #d0dce6;text-align:left;font-size:clamp(15px,3vmin,19px);color:#333;margin-bottom:20px}
+.repbox h2{margin:0 0 8px}.repbox h3{margin:14px 0 6px}.repbox p{margin:6px 0}.repbox .hint{color:#777;font-size:.9em}
+.wk{display:flex;gap:6px;justify-content:space-between}.wd{flex:1;text-align:center}.wd i{display:block;height:34px;border-radius:10px;background:#e5eaef}.wd.on i{background:#58cc02}.wd small{color:#777}
+.chip{display:inline-block;background:#fff1d6;border-radius:14px;padding:3px 10px;margin:2px 4px 2px 0;font-weight:900;color:#c26a00}
+.vlist{width:min(96vw,560px);overflow-y:auto;padding-bottom:20px}.vrow{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:6px 10px;margin:6px 0;box-shadow:0 3px 0 #d0dce6}
+.vrow.has{background:#eaffd6}.vt{flex:1;text-align:left;font-weight:700;font-size:clamp(14px,2.8vmin,18px);color:#333}
+.vb{width:44px;height:44px;border-radius:50%;border:0;background:#e8f0f7;font-size:20px;cursor:pointer}.vb.rec{background:#ff4b4b;color:#fff;animation:pulse 1s infinite}
+.ptop{display:flex;gap:10px;justify-content:center;padding:10px}.printpage{background:#fff;color:#222;padding:14px;margin:0 auto;max-width:800px;overflow-y:auto;max-height:calc(100vh - 80px)}
+.printpage h2{margin:0 0 8px;text-align:center}.prow{display:flex;align-items:center;gap:4px;border-bottom:1px solid #ddd;padding:4px 0}.plet{width:15%;font-size:clamp(28px,7vmin,48px);font-weight:900;text-align:center}.pcp{width:17%;flex:none}
+@media print{body *{visibility:hidden!important}.printpage,.printpage *{visibility:visible!important}.printpage{position:absolute;left:0;top:0;width:100%;max-height:none;overflow:visible}.noprint{display:none!important}.prow{page-break-inside:avoid}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 const D={"letters": {"А": {"m": "s", "say": "ааа", "w": [["🍉", "арбуз"], ["🍍", "ананас"], ["🚌", "автобус"]], "sim": "ОЛД"}, "Б": {"m": "s", "say": "б", "w": [["🦋", "бабочка"], ["🍌", "банан"], ["🥁", "барабан"]], "sim": "ВЕЪ"}, "В": {"m": "s", "say": "в", "w": [["🐺", "волк"], ["🍒", "вишня"], ["🚲", "велосипед"]], "sim": "БЕЗ"}, "Г": {"m": "s", "say": "г", "w": [["🍄", "гриб"], ["🎸", "гитара"], ["🍐", "груша"]], "sim": "ТРЛ"}, "Д": {"m": "s", "say": "д", "w": [["🏠", "дом"], ["🌳", "дерево"], ["🦖", "динозавр"]], "sim": "ЛАО"}, "Е": {"m": "s", "say": "е", "w": [["🌲", "ель"], ["🦝", "енот"], ["🦄", "единорог"]], "sim": "БЁС"}, "Ё": {"m": "h", "say": "ё", "w": [["🦔", "ёж"], ["🍯", "мёд"], ["🧊", "лёд"]], "sim": "ЕЖЫ"}, "Ж": {"m": "h", "say": "жжж", "w": [["🦒", "жираф"], ["🪲", "жук"], ["✂️", "ножницы"]], "sim": "ХКШ"}, "З": {"m": "s", "say": "ззз", "w": [["🐰", "заяц"], ["🦓", "зебра"], ["⭐", "звезда"]], "sim": "ВЭЖ"}, "И": {"m": "s", "say": "и", "w": [["🧸", "игрушка"], ["🦃", "индюк"], ["🪡", "иголка"]], "sim": "НПЧ"}, "Й": {"m": "h", "say": "й", "w": [["🧘", "йога"], ["👕", "майка"], ["🫖", "чайник"]], "sim": "ИНЦ"}, "К": {"m": "s", "say": "к", "w": [["🐱", "кот"], ["🐳", "кит"], ["🐄", "корова"]], "sim": "НХЖ"}, "Л": {"m": "s", "say": "ллл", "w": [["🦊", "лиса"], ["🥄", "ложка"], ["⛵", "лодка"]], "sim": "ДПН"}, "М": {"m": "s", "say": "ммм", "w": [["🐻", "мишка"], ["🐭", "мышка"], ["🥛", "молоко"]], "sim": "НПЛ"}, "Н": {"m": "s", "say": "ннн", "w": [["👃", "нос"], ["🧦", "носки"], ["🎵", "ноты"]], "sim": "ИПК"}, "О": {"m": "s", "say": "ооо", "w": [["🐑", "овца"], ["☁️", "облако"], ["🥒", "огурец"]], "sim": "СЭФ"}, "П": {"m": "s", "say": "п", "w": [["🕷️", "паук"], ["🐧", "пингвин"], ["🍅", "помидор"]], "sim": "НГТ"}, "Р": {"m": "s", "say": "ррр", "w": [["🐟", "рыба"], ["🚀", "ракета"], ["🤖", "робот"]], "sim": "ФВБ"}, "С": {"m": "s", "say": "сссс", "w": [["🐘", "слон"], ["🧀", "сыр"], ["☀️", "солнце"]], "sim": "ОЭЕ"}, "Т": {"m": "s", "say": "т", "w": [["🐯", "тигр"], ["🍰", "торт"], ["🚜", "трактор"]], "sim": "ГПН"}, "У": {"m": "s", "say": "ууу", "w": [["🦆", "утка"], ["🐌", "улитка"], ["🎣", "удочка"]], "sim": "ЧХЦ"}, "Ф": {"m": "s", "say": "фффф", "w": [["🚩", "флаг"], ["🔦", "фонарь"], ["🦩", "фламинго"]], "sim": "ЮРО"}, "Х": {"m": "s", "say": "х", "w": [["🍞", "хлеб"], ["🐹", "хомяк"], ["🏒", "хоккей"]], "sim": "ЖКЧ"}, "Ц": {"m": "s", "say": "ц", "w": [["🌸", "цветок"], ["🐥", "цыплёнок"], ["🎪", "цирк"]], "sim": "ЩЧШ"}, "Ч": {"m": "s", "say": "ч", "w": [["🫖", "чайник"], ["⌚", "часы"], ["🐢", "черепаха"]], "sim": "ЦЬУ"}, "Ш": {"m": "s", "say": "шшш", "w": [["🎈", "шар"], ["🧣", "шарф"], ["🍫", "шоколад"]], "sim": "ЩЦЖ"}, "Щ": {"m": "s", "say": "щщщ", "w": [["🪥", "щётка"], ["🐶", "щенок"], ["🛡️", "щит"]], "sim": "ШЦЧ"}, "Ъ": {"m": "h", "say": "", "w": [["🏢", "подъезд"], ["🤗", "объятия"], ["🎬", "съёмка"]], "sim": "ЬЫБ", "nm": "твёрдый знак", "fnd": "Найди твёрдый знак", "intro": "Это твёрдый знак. Он не говорит. Он прячется внутри слов.", "hear": "Найди слова, где спряталась эта буква"}, "Ы": {"m": "h", "say": "ыыы", "w": [["🐟", "рыба"], ["🧀", "сыр"], ["🧼", "мыло"]], "sim": "ЬЪИ"}, "Ь": {"m": "h", "say": "", "w": [["🐴", "конь"], ["🦌", "олень"], ["🧂", "соль"]], "sim": "ЪЫБ", "nm": "мягкий знак", "fnd": "Найди мягкий знак", "intro": "Это мягкий знак. Он не говорит. Он делает звук мягким.", "hear": "Найди слова, где спряталась эта буква"}, "Э": {"m": "s", "say": "эээ", "w": [["📺", "экран"], ["🍦", "эскимо"], ["🏗️", "экскаватор"]], "sim": "ЗСЕ"}, "Ю": {"m": "h", "say": "ю", "w": [["👗", "юбка"], ["🔑", "ключ"], ["🌷", "тюльпан"]], "sim": "ОФЫ"}, "Я": {"m": "s", "say": "я", "w": [["🍎", "яблоко"], ["🥚", "яйцо"], ["🍓", "ягода"]], "sim": "ДРИ"}}, "units": [{"ic": "🌱", "t": "Гласные", "c": "#58cc02", "lessons": [{"t": "letters", "ls": "АО"}, {"t": "letters", "ls": "УИ"}, {"t": "letters", "ls": "ЫЭ"}, {"t": "review", "ls": "АОУИЫЭ"}]}, {"ic": "🌿", "t": "Согласные", "c": "#1cb0f6", "lessons": [{"t": "letters", "ls": "МП"}, {"t": "letters", "ls": "БТ"}, {"t": "letters", "ls": "ДН"}, {"t": "letters", "ls": "К"}, {"t": "review", "ls": "МПБТДНК"}]}, {"ic": "🧩", "t": "Первые слоги", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["МА", "МО", "МУ"]}, {"t": "syl", "syl": ["ПА", "ПО", "ПУ"]}, {"t": "syl", "syl": ["ТА", "ТО", "ТУ"]}, {"t": "syl", "syl": ["НА", "НО", "НУ"]}, {"t": "syl", "syl": ["КА", "КО", "КИ"]}, {"t": "syl", "syl": ["БА", "ДА", "ДО"]}, {"t": "syl", "syl": ["МА", "ПО", "ТУ", "НИ", "КО", "ДА"]}]}, {"ic": "📖", "t": "Первые слова", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["мама", "папа"]}, {"t": "words", "ws": ["кот", "кит", "дом"]}, {"t": "words", "ws": ["мак", "нота", "дым"]}, {"t": "words", "ws": ["банан", "бант", "кино"]}]}, {"ic": "🍄", "t": "Ещё согласные", "c": "#ff4b4b", "lessons": [{"t": "letters", "ls": "ГВ"}, {"t": "letters", "ls": "ХФ"}, {"t": "letters", "ls": "СЗ"}, {"t": "letters", "ls": "ЛР"}, {"t": "letters", "ls": "ЖШ"}, {"t": "letters", "ls": "ЧЩ"}, {"t": "letters", "ls": "Ц"}, {"t": "review", "ls": "ГВХФСЗЛРЖШЧЩЦ"}]}, {"ic": "🧩", "t": "Слоги 2", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["СА", "СО", "СУ"]}, {"t": "syl", "syl": ["ЛА", "ЛО", "ЛУ"]}, {"t": "syl", "syl": ["РА", "РО", "РЫ"]}, {"t": "syl", "syl": ["ВА", "ВО", "ВУ"]}, {"t": "syl", "syl": ["ША", "ШУ", "ШИ"]}, {"t": "syl", "syl": ["ЗА", "ЗО", "ГУ"]}, {"t": "syl", "syl": ["ФА", "ХО", "ЖУ"]}]}, {"ic": "📖", "t": "Слова 2", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["сок", "сыр", "слон"]}, {"t": "words", "ws": ["лук", "шар", "жук"]}, {"t": "words", "ws": ["рыба", "волк", "лиса"]}, {"t": "words", "ws": ["гриб", "зуб", "сумка"]}, {"t": "words", "ws": ["шарф", "мышка", "торт"]}]}, {"ic": "🌈", "t": "Особые буквы", "c": "#00cd9c", "lessons": [{"t": "letters", "ls": "ЕЁ"}, {"t": "letters", "ls": "ЮЯ"}, {"t": "letters", "ls": "Й"}, {"t": "letters", "ls": "ЬЪ"}, {"t": "review", "ls": "ЕЁЮЯЙЬЪ"}]}, {"ic": "🏆", "t": "Слова 3", "c": "#ffc800", "lessons": [{"t": "words", "ws": ["ёж", "ель", "ёлка"]}, {"t": "words", "ws": ["юбка", "яйцо", "ягода"]}, {"t": "words", "ws": ["яблоко", "конь", "соль"]}, {"t": "words", "ws": ["чай", "зебра", "кролик"]}]}], "words": {"мама": "👩", "папа": "👨", "кот": "🐱", "кит": "🐳", "дом": "🏠", "мак": "🌺", "нота": "🎵", "дым": "💨", "банан": "🍌", "бант": "🎀", "кино": "🎬", "сок": "🧃", "сыр": "🧀", "слон": "🐘", "лук": "🧅", "шар": "🎈", "жук": "🪲", "рыба": "🐟", "волк": "🐺", "лиса": "🦊", "гриб": "🍄", "зуб": "🦷", "сумка": "👜", "шарф": "🧣", "мышка": "🐭", "торт": "🍰", "ёж": "🦔", "ель": "🌲", "ёлка": "🎄", "юбка": "👗", "яйцо": "🥚", "ягода": "🍓", "яблоко": "🍎", "конь": "🐴", "соль": "🧂", "чай": "🍵", "зебра": "🦓", "кролик": "🐰"}};
-const APP_VERSION='2.0.0',APP_DATE='15.12.2026';
+const APP_VERSION='2.1.0',APP_DATE='15.12.2026';
 const LET=D.letters, WORDS=D.words, UNITS=D.units;
 const LESSONS=[];UNITS.forEach((u,ui)=>u.lessons.forEach(L=>{L.id=LESSONS.length;L.unit=ui;LESSONS.push(L)}));
 const KNOWN=[];{const k=[];LESSONS.forEach(L=>{if(L.t==='letters')L.ls.split('').forEach(c=>k.push(c));KNOWN.push(k.slice())})}
@@ -421,7 +449,7 @@ const KEY='abc-path',SKEY='abc-set',VER=2,mem={};let storageOk=true;
 try{localStorage.setItem('abc-test','1');localStorage.removeItem('abc-test')}catch(e){storageOk=false}
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);if(v!==null){const o=JSON.parse(v);if(o!==null&&o!==undefined)return o}}catch(e){}return mem[k]!==undefined?mem[k]:d};
 const lsSet=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){storageOk=false;return false}};
-const freshP=()=>({v:VER,done:{},xp:0,streak:0,last:'',err:{},errx:{},daily:null,dn:0,gn:0,pn:0,ach:{},days:[],best:0,saved:0,wd:{worn:[],seen:[]}});
+const freshP=()=>({v:VER,done:{},xp:0,streak:0,last:'',err:{},errx:{},daily:null,dn:0,gn:0,pn:0,ach:{},house:{},hb:[],spent:0,days:[],best:0,saved:0,wd:{worn:[],seen:[]}});
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const num=(x,d=0)=>Number.isFinite(+x)&&+x>=0?+x:d;
 function sanitizeP(o){
@@ -429,7 +457,7 @@ function sanitizeP(o){
   if(o.done&&typeof o.done==='object')Object.keys(o.done).forEach(k=>{const id=+k,s=Math.round(+o.done[k]);if(Number.isInteger(id)&&id>=0&&id<LESSONS.length&&s>=1&&s<=3)p.done[id]=s});
   p.xp=num(o.xp);p.streak=num(o.streak);p.best=num(o.best);p.last=isDate(o.last)?o.last:'';p.saved=num(o.saved);
   if(o.err&&typeof o.err==='object')Object.keys(o.err).forEach(k=>{if(k.length===1)p.err[k]=num(o.err[k])});
-  p.dn=num(o.dn);p.gn=num(o.gn);p.pn=num(o.pn);if(o.ach&&typeof o.ach==='object')Object.keys(o.ach).forEach(k=>{if(/^[a-z0-9]{1,8}$/.test(k)&&isDate(o.ach[k]))p.ach[k]=o.ach[k]});if(o.daily&&typeof o.daily==='object'&&isDate(o.daily.d)&&typeof o.daily.l==='string'&&LET[o.daily.l])p.daily={d:o.daily.d,l:o.daily.l,done:!!o.daily.done};
+  p.dn=num(o.dn);p.gn=num(o.gn);p.spent=num(o.spent);if(o.house&&typeof o.house==='object')Object.keys(o.house).forEach(k=>{if(/^[a-z]{1,8}$/.test(k)&&[0,1,2].includes(o.house[k]))p.house[k]=o.house[k]});if(Array.isArray(o.hb))p.hb=o.hb.filter(x=>/^[a-z]{1,8}:[0-2]$/.test(x)).slice(0,60);p.pn=num(o.pn);if(o.ach&&typeof o.ach==='object')Object.keys(o.ach).forEach(k=>{if(/^[a-z0-9]{1,8}$/.test(k)&&isDate(o.ach[k]))p.ach[k]=o.ach[k]});if(o.daily&&typeof o.daily==='object'&&isDate(o.daily.d)&&typeof o.daily.l==='string'&&LET[o.daily.l])p.daily={d:o.daily.d,l:o.daily.l,done:!!o.daily.done};
   if(o.errx&&typeof o.errx==='object')Object.keys(o.errx).forEach(k=>{if(/^[sw]:\S{1,24}$/.test(k))p.errx[k]=Math.min(num(o.errx[k]),99)});
   if(Array.isArray(o.days))p.days=[...new Set(o.days.filter(isDate))].sort().slice(-180);
   else if(p.last&&p.streak>0){for(let i=0;i<p.streak;i++)p.days.push(new Date(new Date(p.last+'T12:00:00').getTime()-i*864e5).toLocaleDateString('sv'));p.days.sort()}
@@ -485,7 +513,7 @@ const PH={hello:'Привет! Давай учить буквы',locked:'Сна�
   what_first_letter:'С какой буквы начинается слово?',what_hidden_letter:'Какая буква спряталась в слове?',
   find_pairs:'Найди пары: букву и картинку',try_again_short:'Попробуй ещё',trace:'Проведи пальцем по точкам',
   syl_intro:'Буквы дружат и становятся слогом. Нажми на слог',
-  daily_done:'Задание дня выполнено!',find_small:'Найди такую же маленькую букву',odd_q:'Какая картинка лишняя?',odd_why:'Остальные начинаются на букву',echo_q:'Повтори за лисой',find_big:'Найди такую же большую букву',this_is:'Это',draw_letter:'Нарисуй букву',game_done:'Отличная игра!',fox_tickle:'Ой, щекотно!',fox_hihi:'Хи-хи!',fox_love:'Мне нравится!',fox_yum:'Ням-ням!',fox_full:'Я наелась, спасибо!',wd_new:'Смотри, что нашла лиса!',wd_nice:'Красиво!',wd_locked:'Этот предмет откроется позже'};
+  daily_done:'Задание дня выполнено!',find_small:'Найди такую же маленькую букву',rhyme_q:'Найди рифму к слову',last_letter_q:'Какая буква в конце слова?',write_word:'Напиши слово',clap_q:'Сколько слогов? Хлопай!',house_new:'Новая вещь в домике!',no_coins:'Пока не хватает монет',odd_q:'Какая картинка лишняя?',odd_why:'Остальные начинаются на букву',echo_q:'Повтори за лисой',find_big:'Найди такую же большую букву',this_is:'Это',draw_letter:'Нарисуй букву',game_done:'Отличная игра!',fox_tickle:'Ой, щекотно!',fox_hihi:'Хи-хи!',fox_love:'Мне нравится!',fox_yum:'Ням-ням!',fox_full:'Я наелась, спасибо!',wd_new:'Смотри, что нашла лиса!',wd_nice:'Красиво!',wd_locked:'Этот предмет откроется позже'};
 const pp=id=>[PH[id],'phrase_'+id];
 const Pn=l=>[NAME[l],'name_'+lk(l)],Pl=l=>[LET[l].say||NAME[l],'sound_'+lk(l)],Pw=w=>[w,'word_'+tr(w)],Ps=s=>[s.toLowerCase(),'syl_'+tr(s)];
 const WORDSET=new Set([...Object.keys(WORDS),...Object.values(LET).flatMap(a=>a.w.map(x=>x[1]))]);
@@ -495,8 +523,8 @@ function playPart(t,k,tok){
   return new Promise(res=>{
     let done=false;const fin=()=>{if(!done){done=true;res()}};
     const tts=()=>{if(done)return;if(tok!==speechTok){fin();return}try{const u=mkUtter(t);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}};
-    if(!k){tts();return}
-    const a=new Audio('audio/'+k+'.mp3');curAudio=a;
+    if(!k||(!set.files&&!VOICE[k])){tts();return}
+    const a=new Audio(VOICE[k]||'audio/'+k+'.mp3');curAudio=a;
     a.onended=fin;a.onerror=tts;a.play().catch(tts);
   });
 }
@@ -505,7 +533,7 @@ function sayParts(parts){
   parts=parts.filter(Boolean).map(p=>typeof p==='string'?[p,null]:p).filter(p=>p[0]);
   if(!parts.length)return;
   stopSpeech();
-  if(!set.files){speak(parts.map(p=>p[0]).reduce((s,t)=>s?s+(/[.!?]$/.test(s)?' ':', ')+t:t,''));return}
+  if(!set.files&&!parts.some(p=>p[1]&&VOICE[p[1]])){speak(parts.map(p=>p[0]).reduce((s,t)=>s?s+(/[.!?]$/.test(s)?' ':', ')+t:t,''));return}
   const tok=++speechTok;
   (async()=>{for(const [t,k] of parts){if(tok!==speechTok||!soundOn)return;await playPart(t,k,tok)}})();
 }
@@ -674,6 +702,8 @@ function buildQueue(L,kn){
     L.ws.forEach(w=>q.push(E('introW',{w}),E('wb',{w,kn})));
     L.ws.forEach(w=>q.push(E('wr',{w,allW})));
     L.ws.forEach(w=>q.push(E('wl',{w,allW})));
+    L.ws.slice(0,2).forEach(w=>q.push(E('clap',{w})));
+    const tw=L.ws.find(w=>w.length<=5&&[...w.toUpperCase()].every(c=>SKEL.strokes[c]));if(tw)q.push(E('twrd',{w:tw}));
   }
   return q;
 }
@@ -770,6 +800,11 @@ function buildPractice(){
   q.push(E('trace',{l:pickL[0]}));
   if(ss.length>=3)[...ss].sort((a,b)=>(ex('s:'+b)-ex('s:'+a))+rnd()).slice(0,2).forEach((s,i)=>q.push(E(i?'sr':'sl',{s,all:ss})));
   if(ws.length>=3)[...ws].sort((a,b)=>(ex('w:'+b)-ex('w:'+a))+rnd()).slice(0,2).forEach((w,i)=>q.push(E(i?'wr':'wl',{w,allW:ws})));
+  const x2=[];const kw=knownWords(kn);if(kw.length)x2.push(E('clap',{w:pick(kw)}));
+  const ew=endWords(kn);if(ew.length)x2.push(E('lastl',{w:pick(ew),kn}));
+  x2.push(E('rhyme',{p:pick(RH)}));
+  const ww=writeWords(kn);if(ww.length)x2.push(E('twrd',{w:pick(ww)}));
+  shuffle(x2).slice(0,2).forEach(e=>q.push(e));
   return shuffle(q);
 }
 async function playQueue(q,color,fin){
@@ -863,11 +898,11 @@ function gamesScreen(){
   if(!P.days.includes(today())){home();return}
   sess++;clearTimers();stopSpeech();
   const bk=bookPages().length;
-  const T=[['az','🔤','Азбука'],['catch','🫧','Лови букву'],['fish','🎣','Рыбалка'],['mem','🃏','Память'],['book','📖','Книжка',!bk],['draw','🎨','Рисуем'],['echo','🗣️','Эхо',sylPool().length<4],['odd','🧩','Что лишнее'],['story','📖','История'],['fox','🦊','Лиса']];
+  const T=[['az','🔤','Азбука'],['catch','🫧','Лови букву'],['fish','🎣','Рыбалка'],['mem','🃏','Память'],['book','📖','Книжка',!bk],['draw','🎨','Рисуем'],['echo','🗣️','Эхо',sylPool().length<4],['clap','👏','Слоги'],['snd','🔠','Звуки',endWords(knownL()).length<3],['rhyme','🎵','Рифмы'],['write','✍️','Пишем',writeWords(knownL()).length<2],['house','🏡','Домик'],['album','📒','Альбом'],['odd','🧩','Что лишнее'],['story','📖','История'],['fox','🦊','Лиса']];
   app.innerHTML=`<div class="top"><div><button class="round" id="back" aria-label="Домой">🏠</button></div><div></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
   <div class="stage" style="justify-content:flex-start"><div class="gtiles">${T.map(t=>`<button class="gtile ${t[3]?'lock':''}" data-g="${t[0]}"><span class="ge">${t[1]}</span><span class="gn">${t[2]}</span>${t[3]?'<i class="gl">🔒</i>':''}</button>`).join('')}</div></div>`;
   bindSnd();document.getElementById('back').onclick=home;
-  const GO={az:azbukaScreen,catch:()=>gameFloat('bubble'),fish:()=>gameFloat('fish'),mem:gameMemory,book:()=>gameBook(0),draw:gameDraw,echo:gameEcho,odd:gameOdd,story:gameStory,fox:foxPlay};
+  const GO={az:azbukaScreen,catch:()=>gameFloat('bubble'),fish:()=>gameFloat('fish'),mem:gameMemory,book:()=>gameBook(0),draw:gameDraw,echo:gameEcho,clap:gameClap,snd:gameSnd,rhyme:gameRhyme,write:gameWrite,house:houseScreen,album:albumScreen,odd:gameOdd,story:gameStory,fox:foxPlay};
   app.querySelectorAll('.gtile').forEach(b=>b.onclick=()=>{
     if(b.classList.contains('lock')){b.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:250});sayParts([pp('locked')]);return}
     GO[b.dataset.g]();
@@ -1137,11 +1172,13 @@ app.addEventListener('click',e=>{
 },true);
 const isNY=()=>{if(typeof set!=='undefined'&&set.nyOff)return false;const d=new Date(),m=d.getMonth()+1,day=d.getDate();return(m===12&&day>=15)||(m===1&&day<=10)};
 const snowHTML=()=>isNY()?`<div class="snow">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+11)%100}%;animation-duration:${7+(i*13)%8}s;animation-delay:-${(i*7)%10}s;font-size:${12+(i*5)%14}px">${i%3?'❄':'❅'}</i>`).join('')}</div>`:'';
-const CUR={hint:null};let CEL=null;let lastAct=Date.now(),lastHint=0;
+const CUR={hint:null};let CEL=null;const VOICE={};let lastAct=Date.now(),lastHint=0;
 document.addEventListener('pointerdown',()=>{lastAct=Date.now()},true);
 setInterval(()=>{if(!CUR.hint||document.hidden||typeof X==='undefined'||!X||!document.body.contains(X))return;const n=Date.now();if(n-lastAct>9000&&n-lastHint>9000){lastHint=n;try{CUR.hint()}catch(e){}}},1000);
 /* ---------- значки ---------- */
 const ACH=[
+ {id:'house3',e:'🏡',n:'Уютный дом',d:'Поставить 3 вещи в домик',f:()=>Object.values(P.house||{}).filter(v=>v>=0).length>=3},
+ {id:'alb30',e:'📒',n:'Коллекционер',d:'Собрать 30 наклеек',f:()=>albumCount()>=30},
  {id:'first',e:'👣',n:'Первый шаг',d:'Пройти первый урок',f:()=>Object.keys(P.done).length>=1},
  {id:'l10',e:'🔟',n:'Десять уроков',d:'Пройти 10 уроков',f:()=>Object.keys(P.done).length>=10},
  {id:'l25',e:'🏔️',n:'Двадцать пять',d:'Пройти 25 уроков',f:()=>Object.keys(P.done).length>=25},
@@ -1211,6 +1248,228 @@ async function placementTest(){
   confetti(opened?18:6);sayParts([...namePart(),pp(opened?'lesson_done':'hello')]);
   document.getElementById('h2').onclick=home;showAch(checkAch());
 }
+/* ---------- слова: слоги, рифмы, письмо ---------- */
+let _WE=null;
+const WEm=()=>{if(_WE)return _WE;_WE={};Object.entries(WORDS).forEach(([w,e])=>{_WE[w]=e});Object.values(LET).forEach(A=>A.w.forEach(x=>{if(!_WE[x[1]])_WE[x[1]]=x[0]}));return _WE};
+const VOWL='аеёиоуыэюя';
+const sylCount=w=>[...w.toLowerCase()].filter(c=>VOWL.includes(c)).length;
+function syllabify(w){
+  const ch=[...w.toLowerCase()],vi=ch.map((c,i)=>VOWL.includes(c)?i:-1).filter(i=>i>=0);
+  if(vi.length<2)return ch.join('');
+  const out=[];let st=0;
+  for(let k=0;k<vi.length-1;k++){
+    const a=vi[k],n=vi[k+1]-a-1;let cut=a+1;
+    if(n>=2||(n>=1&&'йьъ'.includes(ch[a+1])))cut=a+2;
+    out.push(ch.slice(st,cut).join(''));st=cut;
+  }
+  out.push(ch.slice(st).join(''));return out.join('-');
+}
+const knownL=()=>{const ls=set.unlock?ORDER_ALL.filter(l=>LET[l]):learned().ls;return ls.length>=3?ls:SAFE_L};
+const endWords=kn=>Object.keys(WEm()).filter(w=>{const l=w.slice(-1).toUpperCase();return kn.includes(l)&&!'ЬЪ'.includes(l)&&w.length<=7});
+const knownWords=kn=>Object.keys(WEm()).filter(w=>[...w.toUpperCase()].every(c=>kn.includes(c)));
+const writeWords=kn=>Object.keys(WEm()).filter(w=>w.length>=2&&w.length<=5&&[...w.toUpperCase()].every(c=>kn.includes(c)&&SKEL.strokes[c]));
+const WP=w=>WORDSET.has(w)?Pw(w):[w,null];
+const RH=[['кот','🐱','рот','👄'],['мак','🌺','рак','🦞'],['сом','🐟','дом','🏠'],['лук','🧅','жук','🐞'],['роза','🌹','коза','🐐'],['шар','🎈','жар','🔥'],['лапа','🐾','шляпа','🎩'],['банан','🍌','диван','🛋️'],['слон','🐘','сон','😴'],['кошка','🐈','ложка','🥄'],['лиса','🦊','оса','🐝']];
+function defWordEx(){
+EX.clap=ex=>new Promise(res=>{
+  const w=ex.w,n=sylCount(w),em=WEm()[w]||'❓';let cnt=0;
+  X.innerHTML=`<div class="say">Сколько слогов? Хлопай!</div><div class="bigE" id="be">${em}</div><div class="clapdots" id="cd">&nbsp;</div><div class="rowb"><button class="clapb" id="cl" aria-label="Хлопок">👏</button><button class="go" id="okc">✓</button></div>`;
+  const speakW=()=>sayParts([pp('clap_q'),WP(w)]);speakW();CUR.hint=speakW;
+  document.getElementById('be').onclick=()=>sayParts([WP(w)]);
+  const cd=document.getElementById('cd');
+  document.getElementById('cl').onclick=()=>{if(cnt>=7)return;cnt++;cd.textContent='●'.repeat(cnt);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}};
+  document.getElementById('okc').onclick=()=>{if(!cnt)return;CUR.hint=null;res({ok:cnt===n,reveal:syllabify(w)+' — '+n,after:w})};
+});
+EX.lastl=ex=>{
+  const w=ex.w,l=w.slice(-1).toUpperCase();
+  return choice({q:'Какая буква в конце слова?',vis:`<div class="bigE" id="be">${WEm()[w]||''}</div>`,speak:()=>sayParts([WP(w),pp('last_letter_q')]),
+    opts:letterOpts(l,ex.kn,3).map(x=>({h:x,c:'let',sp:()=>{}})),get correct(){return this.opts.findIndex(p=>p.h===l)}});
+};
+EX.rhyme=ex=>{
+  const p=ex.p,flip=Math.random()<.5,T=flip?[p[2],p[3]]:[p[0],p[1]],A=flip?[p[0],p[1]]:[p[2],p[3]];
+  const pool=RH.filter(x=>x!==p).flatMap(x=>[[x[0],x[1]],[x[2],x[3]]]);
+  const items=shuffle([{w:A,ok:1},...shuffle(pool).slice(0,2).map(w=>({w,ok:0}))]);
+  return choice({q:'Найди рифму к слову «'+T[0]+'»',vis:`<div class="bigE" id="be">${T[1]}</div>`,speak:()=>sayParts([pp('rhyme_q'),WP(T[0])]),
+    opts:items.map(it=>({h:it.w[1],rv:it.w[1],after:it.w[0],sp:()=>sayParts([WP(it.w[0])])})),correct:items.findIndex(i=>i.ok)});
+};
+EX.twrd=async ex=>{
+  const w=ex.w,em=WEm()[w]||'';
+  for(let i=0;i<w.length;i++){
+    const l=w[i].toUpperCase(),cap=em+' '+[...w.toUpperCase()].map((c,j)=>j===i?`<span style="color:#ff9600">${c}</span>`:c).join('');
+    await EX.trace({l,cap,say:i===0?[pp('write_word'),WP(w)]:null});
+  }
+  return{ok:true,silent:true};
+};
+}
+/* ---------- игры со словами ---------- */
+function wordGameShell(icon,R){
+  app.innerHTML=gTop(`<span class="pill" id="gc">${icon} 0/${R}</span>`)+`<div class="stage" id="gx"></div>`;
+  bindSnd();document.getElementById('back').onclick=gamesScreen;X=document.getElementById('gx');
+  return document.getElementById('gc');
+}
+async function gameClap(){
+  const tok=++sess;clearTimers();stopSpeech();const R=6;let miss=0;const gc=wordGameShell('👏',R);
+  const kn=knownL();let pool=knownWords(kn);if(pool.length<6)pool=Object.keys(WEm());
+  const ws=shuffle(pool).slice(0,R);
+  for(let i=0;i<R;i++){
+    const r=await EX.clap({w:ws[i]});if(tok!==sess)return;
+    if(!r.ok){miss++;const s=X.querySelector('.say');if(s)s.textContent='Вот так: '+r.reveal}
+    gc.textContent='👏 '+(i+1)+'/'+R;confetti(r.ok?6:0);sayParts([r.ok?pp(pick(PRID)):pp(pick(ENID)),WP(ws[i])]);
+    await wait(r.ok?1500:2800);if(tok!==sess)return;
+  }
+  CUR.hint=null;finishGame({miss,again:gameClap});
+}
+async function gameSnd(){
+  const tok=++sess;clearTimers();stopSpeech();const R=6;let miss=0;const gc=wordGameShell('🔠',R);
+  const kn=knownL(),ew=shuffle(endWords(kn)),fl=shuffle(kn.filter(l=>LET[l]&&LET[l].m==='s'));
+  for(let i=0;i<R;i++){
+    const r=i%2?await EX.lastl({w:ew[(i>>1)%ew.length],kn}):await EX.lbp({l:fl[(i>>1)%fl.length],kn});
+    if(tok!==sess)return;
+    if(!r.ok)miss++;gc.textContent='🔠 '+(i+1)+'/'+R;
+    sayParts([pp(r.ok?pick(PRID):pick(ENID))]);await wait(r.ok?1300:1900);if(tok!==sess)return;
+  }
+  CUR.hint=null;finishGame({miss,again:gameSnd});
+}
+async function gameRhyme(){
+  const tok=++sess;clearTimers();stopSpeech();const R=6;let miss=0;const gc=wordGameShell('🎵',R);
+  const ps=shuffle(RH).slice(0,R);
+  for(let i=0;i<R;i++){
+    const r=await EX.rhyme({p:ps[i]});if(tok!==sess)return;
+    if(!r.ok)miss++;gc.textContent='🎵 '+(i+1)+'/'+R;
+    sayParts([pp(r.ok?pick(PRID):pick(ENID))]);await wait(r.ok?1300:1900);if(tok!==sess)return;
+  }
+  CUR.hint=null;finishGame({miss,again:gameRhyme});
+}
+async function gameWrite(){
+  const tok=++sess;clearTimers();stopSpeech();const R=3;const gc=wordGameShell('✍️',R);
+  const ws=shuffle(writeWords(knownL())).slice(0,R);
+  for(let i=0;i<ws.length;i++){
+    await EX.twrd({w:ws[i]});if(tok!==sess)return;
+    gc.textContent='✍️ '+(i+1)+'/'+ws.length;await wait(300);if(tok!==sess)return;
+  }
+  CUR.hint=null;finishGame({miss:0,again:gameWrite});
+}
+/* ---------- домик лисы ---------- */
+const HOUSE=[
+ {id:'pic',name:'Картина',pos:'left:5%;top:5%',v:['🖼️','🏞️','🎨']},
+ {id:'sky',name:'Небо',pos:'left:40%;top:3%',v:['☀️','🌈','🌙']},
+ {id:'shelf',name:'Полка',pos:'left:75%;top:5%',v:['📚','🧸','🏆']},
+ {id:'bed',name:'Кроватка',pos:'left:4%;top:52%',v:['🛏️','🛋️','⛺']},
+ {id:'table',name:'Стол',pos:'left:43%;top:60%',v:['🪑','🎹','🍰']},
+ {id:'plant',name:'Растение',pos:'left:77%;top:44%',v:['🪴','🌵','🎄']},
+ {id:'pet',name:'Друг',pos:'left:66%;top:68%',v:['🐱','🐶','🐰']},
+ {id:'toy',name:'Игрушка',pos:'left:23%;top:70%',v:['⚽','🪁','🚂']}
+];
+const HPRICE=[20,40,70];
+const coinsNow=()=>Math.max(0,(P.xp||0)-(P.spent||0));
+function houseScreen(){
+  sess++;clearTimers();stopSpeech();
+  app.innerHTML=`<div class="top"><div><button class="round" id="back" aria-label="Домой">🏠</button></div><div><span class="pill">🪙 <b id="cn">${coinsNow()}</b></span></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
+  <div class="stage" style="justify-content:flex-start"><div class="room" id="room"></div><div class="picker" id="pk"></div></div>`;
+  bindSnd();document.getElementById('back').onclick=home;
+  const room=document.getElementById('room'),pk=document.getElementById('pk');let open=null;
+  const paint=()=>{
+    document.getElementById('cn').textContent=coinsNow();
+    room.innerHTML=`<div class="rfox">${foxSVG('',wornList())}</div>`+HOUSE.map(s=>{const v=P.house[s.id];return `<button class="slot ${v>=0?'on':''} ${open===s.id?'sel':''}" data-s="${s.id}" style="${s.pos}" aria-label="${s.name}">${v>=0?s.v[v]:'＋'}</button>`}).join('');
+    room.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{open=open===b.dataset.s?null:b.dataset.s;paint()});
+    if(!open){pk.innerHTML='<div class="say">Выбери место и укрась домик!</div>';return}
+    const s=HOUSE.find(x=>x.id===open);
+    pk.innerHTML=`<div class="ptitle">${s.name}</div><div class="pvs">`+s.v.map((e,i)=>{const own=P.hb.includes(s.id+':'+i);return `<button class="pv ${own?'own':''} ${P.house[s.id]===i?'sel':''}" data-i="${i}"><span>${e}</span><small>${own?'✓':'🪙 '+HPRICE[i]}</small></button>`}).join('')+`<button class="pv" data-i="-1"><span>🚫</span><small>убрать</small></button></div>`;
+    pk.querySelectorAll('.pv').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,key=s.id+':'+i;
+      if(i<0){delete P.house[s.id];save();paint();return}
+      if(P.hb.includes(key)){P.house[s.id]=i;save();paint();return}
+      if(coinsNow()>=HPRICE[i]){P.spent=(P.spent||0)+HPRICE[i];P.hb.push(key);P.house[s.id]=i;save();confetti(10);sayParts([pp('house_new')]);paint();showAch(checkAch())}
+      else{b.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:250});sayParts([pp('no_coins')])}
+    });
+  };
+  paint();
+}
+/* ---------- альбом наклеек ---------- */
+function stickerList(){
+  const L=learned(),out=[],seen=new Set();
+  ORDER_ALL.forEach(l=>{if(!LET[l])return;LET[l].w.forEach(x=>{if(seen.has(x[1]))return;seen.add(x[1]);out.push({w:x[1],e:x[0],got:L.ls.includes(l)||set.unlock})})});
+  Object.keys(WORDS).forEach(w=>{if(seen.has(w))return;seen.add(w);out.push({w,e:WORDS[w],got:L.ws.includes(w)||set.unlock})});
+  return out;
+}
+const albumCount=()=>stickerList().filter(s=>s.got).length;
+function albumScreen(){
+  sess++;clearTimers();stopSpeech();
+  const st=stickerList(),n=st.filter(s=>s.got).length;
+  app.innerHTML=`<div class="top"><div><button class="round" id="back" aria-label="Домой">🏠</button></div><div><span class="pill">📒 ${n}/${st.length}</span></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
+  <div class="stage" style="justify-content:flex-start"><div class="achgrid albgrid">${st.map(s=>`<button class="stk ${s.got?'on':''}" data-w="${s.w}"><span>${s.got?s.e:'❔'}</span><small>${s.got?s.w:'?'}</small></button>`).join('')}</div></div>`;
+  bindSnd();document.getElementById('back').onclick=home;
+  app.querySelectorAll('.stk.on').forEach(b=>b.onclick=()=>{sayW(b.dataset.w);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')});
+}
+/* ---------- отчёт для взрослых ---------- */
+function reportScreen(){
+  sess++;clearTimers();stopSpeech();
+  const days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5);days.push({d:d.toLocaleDateString('sv'),w:['вс','пн','вт','ср','чт','пт','сб'][d.getDay()]})}
+  const act=days.filter(x=>P.days.includes(x.d)).length;
+  const weak=Object.entries(P.err||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const wx=Object.entries(P.errx||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>[k.slice(2),v]);
+  const Ln=learned();
+  app.innerHTML=`<div class="top"><div><button class="round" id="back">🏠</button></div><div></div><div></div></div>
+  <div class="stage rep-st" style="justify-content:flex-start"><div class="repbox">
+   <h2>📊 Отчёт${set.name?' — '+set.name:''}</h2>
+   <div class="wk">${days.map(x=>`<div class="wd ${P.days.includes(x.d)?'on':''}"><i></i><small>${x.w}</small></div>`).join('')}</div>
+   <p>Занимались <b>${act}</b> из 7 дней. Серия: <b>${streakNow()}</b>, рекорд: <b>${P.best||0}</b>.</p>
+   <p>Пройдено уроков: <b>${Object.keys(P.done).length}</b> из ${LESSONS.length}. Выучено: букв <b>${Ln.ls.length}</b>, слогов <b>${Ln.ss.length}</b>, слов <b>${Ln.ws.length}</b>.</p>
+   <p>Заданий дня: <b>${P.dn||0}</b>, игр: <b>${P.gn||0}</b>, повторений: <b>${P.pn||0}</b>, значков: <b>${ACH.filter(a=>P.ach[a.id]).length}</b>/${ACH.length}, наклеек: <b>${albumCount()}</b>.</p>
+   <h3>Чаще всего ошибается</h3>
+   <p>${weak.length?weak.map(([l,v])=>`<span class="chip">${l} ×${v}</span>`).join(''):'Пока ошибок не накопилось 🙂'}${wx.length?'<br>'+wx.map(([t,v])=>`<span class="chip">${t.toLowerCase()} ×${v}</span>`).join(''):''}</p>
+   <p class="hint">Совет: пройдите «Повторение» — оно чаще предлагает именно эти буквы.</p>
+   <div class="rowb"><button class="btn" id="pr1">🖨 Прописи: слабые и новые буквы</button><button class="btn" id="pr2">🖨 Прописи: все выученные</button></div>
+  </div></div>`;
+  document.getElementById('back').onclick=parentScreen;
+  document.getElementById('pr1').onclick=()=>{const w=weak.map(x=>x[0]).filter(l=>SKEL.strokes[l]);const rec=Ln.ls.slice(-6).reverse();printScreen([...new Set([...w,...rec])].filter(l=>SKEL.strokes[l]).slice(0,10))};
+  document.getElementById('pr2').onclick=()=>printScreen(Ln.ls.filter(l=>SKEL.strokes[l]));
+}
+function copySvg(l,solid){
+  const pts=SKEL.strokes[l].map(s=>resample(s,.04).map(p=>(p[0]*100).toFixed(1)+','+(p[1]*100).toFixed(1)).join(' '));
+  return `<svg viewBox="-6 -6 112 112" class="pcp">${pts.map(p=>`<polyline points="${p}" fill="none" stroke="${solid?'#999':'#bbb'}" stroke-width="${solid?3:2.6}" stroke-linecap="round" stroke-linejoin="round" ${solid?'':'stroke-dasharray="0.1 5.5"'}/>`).join('')}${solid?'':`<circle cx="${SKEL.strokes[l][0][0][0]*100}" cy="${SKEL.strokes[l][0][0][1]*100}" r="3.2" fill="#e0582b"/>`}</svg>`;
+}
+function printScreen(ls){
+  sess++;clearTimers();stopSpeech();
+  if(!ls.length){alert('Пока нечего печатать: выучите несколько букв.');return}
+  const rows=ls.map(l=>`<div class="prow"><div class="plet">${l}${l.toLowerCase()}</div>${copySvg(l,true)}${copySvg(l,false).repeat(4)}</div>`).join('');
+  app.innerHTML=`<div class="noprint ptop"><button class="btn" id="pb">⬅ Назад</button><button class="btn sel" id="pp">🖨 Печать</button></div><div class="printpage"><h2>Прописи${set.name?' — '+set.name:''}</h2>${rows}</div>`;
+  document.getElementById('pb').onclick=reportScreen;document.getElementById('pp').onclick=()=>window.print();
+}
+/* ---------- свой голос ---------- */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('abc-voice',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function voiceLoad(){try{const db=await idb();await new Promise(res=>{const t=db.transaction('v','readonly'),c=t.objectStore('v').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){VOICE[cur.key]=URL.createObjectURL(cur.value);cur.continue()}};t.oncomplete=res;t.onerror=res})}catch(e){}}
+async function voiceSave(key,blob){const db=await idb();await new Promise((res,rej)=>{const t=db.transaction('v','readwrite');t.objectStore('v').put(blob,key);t.oncomplete=res;t.onerror=()=>rej(t.error)});if(VOICE[key])URL.revokeObjectURL(VOICE[key]);VOICE[key]=URL.createObjectURL(blob)}
+async function voiceDel(key){try{const db=await idb();await new Promise(res=>{const t=db.transaction('v','readwrite');t.objectStore('v').delete(key);t.oncomplete=res;t.onerror=res})}catch(e){}if(VOICE[key]){URL.revokeObjectURL(VOICE[key]);delete VOICE[key]}}
+let recS=null;
+async function voiceRecord(key,done){
+  if(recS){recS.stop();return}
+  try{
+    if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('no');
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const mr=new MediaRecorder(st,mt?{mimeType:mt}:{}),ch=[];let tm=0;
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+    mr.onstop=async()=>{clearTimeout(tm);st.getTracks().forEach(t=>t.stop());recS=null;const b=new Blob(ch,{type:mr.mimeType||mt||'audio/webm'});try{if(b.size>800)await voiceSave(key,b)}catch(e){alert('Не удалось сохранить запись')}done()};
+    recS=mr;mr.start();tm=setTimeout(()=>{if(recS)recS.stop()},8000);done();
+  }catch(e){recS=null;alert('Нет доступа к микрофону. Разрешите его в настройках браузера.');done()}
+}
+function voiceScreen(){
+  sess++;clearTimers();stopSpeech();
+  const ids=Object.keys(PH);
+  const paint=()=>{
+    app.innerHTML=`<div class="top"><div><button class="round" id="back">⬅</button></div><div><span class="pill">🎙 ${ids.filter(i=>VOICE['phrase_'+i]).length}/${ids.length}</span></div><div></div></div>
+    <div class="stage" style="justify-content:flex-start"><div class="vlist"><p class="hint">Нажмите ⏺, скажите фразу (до 8 секунд), нажмите ⏹. Запись хранится только на этом устройстве и заменяет голос устройства.</p>${ids.map(i=>{const k='phrase_'+i,has=!!VOICE[k],rec=recS&&recS.__k===k;return `<div class="vrow ${has?'has':''}"><span class="vt">${PH[i]}</span><button class="vb" data-a="p" data-i="${i}">▶</button><button class="vb ${rec?'rec':''}" data-a="r" data-i="${i}">${rec?'⏹':'⏺'}</button>${has?`<button class="vb" data-a="d" data-i="${i}">🗑</button>`:''}</div>`}).join('')}</div></div>`;
+    document.getElementById('back').onclick=()=>{if(recS)recS.stop();parentScreen()};
+    app.querySelectorAll('.vb').forEach(b=>b.onclick=async()=>{
+      const i=b.dataset.i,k='phrase_'+i;
+      if(b.dataset.a==='p')sayParts([[PH[i],k]]);
+      else if(b.dataset.a==='d'){await voiceDel(k);paint()}
+      else{const wasRec=!!recS;await voiceRecord(k,()=>{if(recS)recS.__k=k;paint()});if(wasRec)setTimeout(paint,50)}
+    });
+  };
+  paint();
+}
 function wearItem(it,on){
   const w=wornList().filter(id=>{const o=ITEMS.find(x=>x.id===id);return o.slot!==it.slot&&id!==it.id});
   if(on)w.push(it.id);
@@ -1241,9 +1500,9 @@ function wardrobeScreen(){
       if(!on){react('happy',900);sayParts([pp('wd_nice')])}
     });
   };
-  app.innerHTML=`<div class="top"><div><button class="round" id="back">🏠</button></div><div><button class="round" id="achb" aria-label="Значки">🏅</button></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
+  app.innerHTML=`<div class="top"><div><button class="round" id="back">🏠</button></div><div><button class="round" id="achb" aria-label="Значки">🏅</button> <button class="round" id="hsb" aria-label="Домик">🏡</button> <button class="round" id="alb" aria-label="Альбом">📒</button></div><div><button class="round" id="snd">${soundOn?'🔊':'🔇'}</button></div></div>
   <div class="stage wstage"><div class="mas bigmas" id="bf"></div><div class="items" id="items"></div></div>`;
-  bindSnd();document.getElementById('back').onclick=home;document.getElementById('achb').onclick=achScreen;paint();
+  bindSnd();document.getElementById('back').onclick=home;document.getElementById('achb').onclick=achScreen;document.getElementById('hsb').onclick=houseScreen;document.getElementById('alb').onclick=albumScreen;paint();
 }
 
 /* ---------- универсальный выбор ---------- */
@@ -1371,10 +1630,10 @@ function resample(pts,step){
 }
 EX.trace=ex=>new Promise(res=>{
   const l=ex.l,S=480,raw=SKEL.strokes[l];
-  X.innerHTML=`<div class="say">Проведи пальцем по точкам</div><canvas id="cv" width="${S}" height="${S}"></canvas><button class="round" id="clr">🔄</button>`;
-  sayParts([pp('trace')]);
+  X.innerHTML=`<div class="say">${ex.cap||'Проведи пальцем по точкам'}</div><canvas id="cv" width="${S}" height="${S}"></canvas><button class="round" id="clr">🔄</button>`;
+  sayParts(ex.say===undefined?[pp('trace')]:ex.say);
   const cv=document.getElementById('cv'),c=cv.getContext('2d');
-  CUR.hint=()=>sayParts([pp('trace')]);
+  CUR.hint=()=>sayParts(ex.say===undefined?[pp('trace')]:ex.say);
   const strokes=raw.map(s=>resample(s,.034).map(p=>[p[0]*S,p[1]*S]));
   const deco=(SKEL.deco[l]||[]).map(p=>[p[0]*S,p[1]*S]);
   let si=0,idx=0,drawing=false,down=false,fin=false;const t0=performance.now(),tol=S*.12,R=S*.2;
@@ -1532,6 +1791,7 @@ function parentScreen(){
   <div>${storageOk?'Прогресс сохраняется на этом устройстве автоматически'+(P.saved?'. Последнее сохранение: '+new Date(P.saved).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''):'⚠ Хранилище браузера недоступно (возможно, приватный режим). Прогресс сохранится только до закрытия игры.'}</div>
   <div class="rowb"><button class="btn" id="bexp">⬇ Скачать копию</button><button class="btn" id="bimp">⬆ Загрузить копию</button></div>
   <div class="rowb"><button class="btn" id="ccode">📋 Код переноса</button><button class="btn" id="icode">⌨ Ввести код</button><button class="btn" id="ptest">🧪 Входной тест</button></div>
+  <div class="rowb"><button class="btn" id="rptb">📊 Отчёт</button><button class="btn" id="vcb">🎙 Свой голос</button><button class="btn" id="prtb">🖨 Прописи</button></div>
   <input type="file" id="fimp" accept=".json,application/json" style="display:none">
   <div class="rowb"><button class="btn" id="upd">🔄 Проверить обновление</button><button class="btn" id="reset">Сбросить прогресс</button></div>
   <div style="opacity:.6;font-size:13px;margin-top:6px">Азбука-лес · версия ${APP_VERSION} · ${APP_DATE}</div></div>`;
@@ -1572,6 +1832,8 @@ function parentScreen(){
         P=np;if(o.name)set.name=cleanName(o.name);set.nameAsked=true;save();lsSet(SKEY,set);parentScreen()}
     }catch(e){alert('Этот код не подходит')}
   };
+  document.getElementById('rptb').onclick=reportScreen;document.getElementById('vcb').onclick=voiceScreen;
+  document.getElementById('prtb').onclick=()=>{const L=learned().ls.filter(l=>SKEL.strokes[l]);printScreen(L)};
   document.getElementById('ptest').onclick=()=>{if(confirm('Входной тест: ребёнок отвечает на вопросы по первым буквам, и уроки, которые он уже знает, засчитываются. Начать?'))placementTest()};
   document.getElementById('bimp').onclick=()=>document.getElementById('fimp').click();
   document.getElementById('fimp').onchange=e=>{
@@ -1614,6 +1876,7 @@ function nameScreen(done){
   document.getElementById('nskip').onclick=()=>fin('');
 }
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+defWordEx();voiceLoad();
 </script>
 </body>
 </html>
