@@ -344,13 +344,22 @@ canvas{border:3px solid #fff;box-shadow:0 8px 0 #c9d9e6,0 14px 22px #1a3a5a22;ba
 .hills{transform-origin:50% 100%}.hills.bump{animation:hbump .35s}
 @keyframes hbump{40%{transform:scaleY(.93)}}
 .rbtn.solo{left:max(14px,env(safe-area-inset-left))}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.snow i{position:absolute;top:-30px;font-style:normal;color:#fff;text-shadow:0 0 5px #7ab8e8;animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translate(0,0)}50%{transform:translate(22px,55vh)}100%{transform:translate(-12px,112vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.nyd{position:absolute;font-style:normal;font-size:clamp(46px,10vmin,72px);transform:translate(-50%,0);line-height:1;pointer-events:none}
+.card.hinted,.tile.hinted{animation:hintp .9s ease-in-out 4;border-color:#ffc800!important;box-shadow:0 0 0 6px #ffc80066,0 5px 0 #e0a800!important}
+@keyframes hintp{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+#dc,#dg{position:absolute;inset:0;width:100%;height:100%;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;aspect-ratio:auto}
+.wstage{overflow-y:auto;justify-content:flex-start}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 const D={"letters": {"А": {"m": "s", "say": "ааа", "w": [["🍉", "арбуз"], ["🍍", "ананас"], ["🚌", "автобус"]], "sim": "ОЛД"}, "Б": {"m": "s", "say": "б", "w": [["🦋", "бабочка"], ["🍌", "банан"], ["🥁", "барабан"]], "sim": "ВЕЪ"}, "В": {"m": "s", "say": "в", "w": [["🐺", "волк"], ["🍒", "вишня"], ["🚲", "велосипед"]], "sim": "БЕЗ"}, "Г": {"m": "s", "say": "г", "w": [["🍄", "гриб"], ["🎸", "гитара"], ["🍐", "груша"]], "sim": "ТРЛ"}, "Д": {"m": "s", "say": "д", "w": [["🏠", "дом"], ["🌳", "дерево"], ["🦖", "динозавр"]], "sim": "ЛАО"}, "Е": {"m": "s", "say": "е", "w": [["🌲", "ель"], ["🦝", "енот"], ["🦄", "единорог"]], "sim": "БЁС"}, "Ё": {"m": "h", "say": "ё", "w": [["🦔", "ёж"], ["🍯", "мёд"], ["🧊", "лёд"]], "sim": "ЕЖЫ"}, "Ж": {"m": "h", "say": "жжж", "w": [["🦒", "жираф"], ["🪲", "жук"], ["✂️", "ножницы"]], "sim": "ХКШ"}, "З": {"m": "s", "say": "ззз", "w": [["🐰", "заяц"], ["🦓", "зебра"], ["⭐", "звезда"]], "sim": "ВЭЖ"}, "И": {"m": "s", "say": "и", "w": [["🧸", "игрушка"], ["🦃", "индюк"], ["🪡", "иголка"]], "sim": "НПЧ"}, "Й": {"m": "h", "say": "й", "w": [["🧘", "йога"], ["👕", "майка"], ["🫖", "чайник"]], "sim": "ИНЦ"}, "К": {"m": "s", "say": "к", "w": [["🐱", "кот"], ["🐳", "кит"], ["🐄", "корова"]], "sim": "НХЖ"}, "Л": {"m": "s", "say": "ллл", "w": [["🦊", "лиса"], ["🥄", "ложка"], ["⛵", "лодка"]], "sim": "ДПН"}, "М": {"m": "s", "say": "ммм", "w": [["🐻", "мишка"], ["🐭", "мышка"], ["🥛", "молоко"]], "sim": "НПЛ"}, "Н": {"m": "s", "say": "ннн", "w": [["👃", "нос"], ["🧦", "носки"], ["🎵", "ноты"]], "sim": "ИПК"}, "О": {"m": "s", "say": "ооо", "w": [["🐑", "овца"], ["☁️", "облако"], ["🥒", "огурец"]], "sim": "СЭФ"}, "П": {"m": "s", "say": "п", "w": [["🕷️", "паук"], ["🐧", "пингвин"], ["🍅", "помидор"]], "sim": "НГТ"}, "Р": {"m": "s", "say": "ррр", "w": [["🐟", "рыба"], ["🚀", "ракета"], ["🤖", "робот"]], "sim": "ФВБ"}, "С": {"m": "s", "say": "сссс", "w": [["🐘", "слон"], ["🧀", "сыр"], ["☀️", "солнце"]], "sim": "ОЭЕ"}, "Т": {"m": "s", "say": "т", "w": [["🐯", "тигр"], ["🍰", "торт"], ["🚜", "трактор"]], "sim": "ГПН"}, "У": {"m": "s", "say": "ууу", "w": [["🦆", "утка"], ["🐌", "улитка"], ["🎣", "удочка"]], "sim": "ЧХЦ"}, "Ф": {"m": "s", "say": "фффф", "w": [["🚩", "флаг"], ["🔦", "фонарь"], ["🦩", "фламинго"]], "sim": "ЮРО"}, "Х": {"m": "s", "say": "х", "w": [["🍞", "хлеб"], ["🐹", "хомяк"], ["🏒", "хоккей"]], "sim": "ЖКЧ"}, "Ц": {"m": "s", "say": "ц", "w": [["🌸", "цветок"], ["🐥", "цыплёнок"], ["🎪", "цирк"]], "sim": "ЩЧШ"}, "Ч": {"m": "s", "say": "ч", "w": [["🫖", "чайник"], ["⌚", "часы"], ["🐢", "черепаха"]], "sim": "ЦЬУ"}, "Ш": {"m": "s", "say": "шшш", "w": [["🎈", "шар"], ["🧣", "шарф"], ["🍫", "шоколад"]], "sim": "ЩЦЖ"}, "Щ": {"m": "s", "say": "щщщ", "w": [["🪥", "щётка"], ["🐶", "щенок"], ["🛡️", "щит"]], "sim": "ШЦЧ"}, "Ъ": {"m": "h", "say": "", "w": [["🏢", "подъезд"], ["🤗", "объятия"], ["🎬", "съёмка"]], "sim": "ЬЫБ", "nm": "твёрдый знак", "fnd": "Найди твёрдый знак", "intro": "Это твёрдый знак. Он не говорит. Он прячется внутри слов.", "hear": "Найди слова, где спряталась эта буква"}, "Ы": {"m": "h", "say": "ыыы", "w": [["🐟", "рыба"], ["🧀", "сыр"], ["🧼", "мыло"]], "sim": "ЬЪИ"}, "Ь": {"m": "h", "say": "", "w": [["🐴", "конь"], ["🦌", "олень"], ["🧂", "соль"]], "sim": "ЪЫБ", "nm": "мягкий знак", "fnd": "Найди мягкий знак", "intro": "Это мягкий знак. Он не говорит. Он делает звук мягким.", "hear": "Найди слова, где спряталась эта буква"}, "Э": {"m": "s", "say": "эээ", "w": [["📺", "экран"], ["🍦", "эскимо"], ["🏗️", "экскаватор"]], "sim": "ЗСЕ"}, "Ю": {"m": "h", "say": "ю", "w": [["👗", "юбка"], ["🔑", "ключ"], ["🌷", "тюльпан"]], "sim": "ОФЫ"}, "Я": {"m": "s", "say": "я", "w": [["🍎", "яблоко"], ["🥚", "яйцо"], ["🍓", "ягода"]], "sim": "ДРИ"}}, "units": [{"ic": "🌱", "t": "Гласные", "c": "#58cc02", "lessons": [{"t": "letters", "ls": "АО"}, {"t": "letters", "ls": "УИ"}, {"t": "letters", "ls": "ЫЭ"}, {"t": "review", "ls": "АОУИЫЭ"}]}, {"ic": "🌿", "t": "Согласные", "c": "#1cb0f6", "lessons": [{"t": "letters", "ls": "МП"}, {"t": "letters", "ls": "БТ"}, {"t": "letters", "ls": "ДН"}, {"t": "letters", "ls": "К"}, {"t": "review", "ls": "МПБТДНК"}]}, {"ic": "🧩", "t": "Первые слоги", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["МА", "МО", "МУ"]}, {"t": "syl", "syl": ["ПА", "ПО", "ПУ"]}, {"t": "syl", "syl": ["ТА", "ТО", "ТУ"]}, {"t": "syl", "syl": ["НА", "НО", "НУ"]}, {"t": "syl", "syl": ["КА", "КО", "КИ"]}, {"t": "syl", "syl": ["БА", "ДА", "ДО"]}, {"t": "syl", "syl": ["МА", "ПО", "ТУ", "НИ", "КО", "ДА"]}]}, {"ic": "📖", "t": "Первые слова", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["мама", "папа"]}, {"t": "words", "ws": ["кот", "кит", "дом"]}, {"t": "words", "ws": ["мак", "нота", "дым"]}, {"t": "words", "ws": ["банан", "бант", "кино"]}]}, {"ic": "🍄", "t": "Ещё согласные", "c": "#ff4b4b", "lessons": [{"t": "letters", "ls": "ГВ"}, {"t": "letters", "ls": "ХФ"}, {"t": "letters", "ls": "СЗ"}, {"t": "letters", "ls": "ЛР"}, {"t": "letters", "ls": "ЖШ"}, {"t": "letters", "ls": "ЧЩ"}, {"t": "letters", "ls": "Ц"}, {"t": "review", "ls": "ГВХФСЗЛРЖШЧЩЦ"}]}, {"ic": "🧩", "t": "Слоги 2", "c": "#ce82ff", "lessons": [{"t": "syl", "syl": ["СА", "СО", "СУ"]}, {"t": "syl", "syl": ["ЛА", "ЛО", "ЛУ"]}, {"t": "syl", "syl": ["РА", "РО", "РЫ"]}, {"t": "syl", "syl": ["ВА", "ВО", "ВУ"]}, {"t": "syl", "syl": ["ША", "ШУ", "ШИ"]}, {"t": "syl", "syl": ["ЗА", "ЗО", "ГУ"]}, {"t": "syl", "syl": ["ФА", "ХО", "ЖУ"]}]}, {"ic": "📖", "t": "Слова 2", "c": "#ff9600", "lessons": [{"t": "words", "ws": ["сок", "сыр", "слон"]}, {"t": "words", "ws": ["лук", "шар", "жук"]}, {"t": "words", "ws": ["рыба", "волк", "лиса"]}, {"t": "words", "ws": ["гриб", "зуб", "сумка"]}, {"t": "words", "ws": ["шарф", "мышка", "торт"]}]}, {"ic": "🌈", "t": "Особые буквы", "c": "#00cd9c", "lessons": [{"t": "letters", "ls": "ЕЁ"}, {"t": "letters", "ls": "ЮЯ"}, {"t": "letters", "ls": "Й"}, {"t": "letters", "ls": "ЬЪ"}, {"t": "review", "ls": "ЕЁЮЯЙЬЪ"}]}, {"ic": "🏆", "t": "Слова 3", "c": "#ffc800", "lessons": [{"t": "words", "ws": ["ёж", "ель", "ёлка"]}, {"t": "words", "ws": ["юбка", "яйцо", "ягода"]}, {"t": "words", "ws": ["яблоко", "конь", "соль"]}, {"t": "words", "ws": ["чай", "зебра", "кролик"]}]}], "words": {"мама": "👩", "папа": "👨", "кот": "🐱", "кит": "🐳", "дом": "🏠", "мак": "🌺", "нота": "🎵", "дым": "💨", "банан": "🍌", "бант": "🎀", "кино": "🎬", "сок": "🧃", "сыр": "🧀", "слон": "🐘", "лук": "🧅", "шар": "🎈", "жук": "🪲", "рыба": "🐟", "волк": "🐺", "лиса": "🦊", "гриб": "🍄", "зуб": "🦷", "сумка": "👜", "шарф": "🧣", "мышка": "🐭", "торт": "🍰", "ёж": "🦔", "ель": "🌲", "ёлка": "🎄", "юбка": "👗", "яйцо": "🥚", "ягода": "🍓", "яблоко": "🍎", "конь": "🐴", "соль": "🧂", "чай": "🍵", "зебра": "🦓", "кролик": "🐰"}};
-const APP_VERSION='1.7.1',APP_DATE='15.12.2026';
+const APP_VERSION='1.8.0',APP_DATE='15.12.2026';
 const LET=D.letters, WORDS=D.words, UNITS=D.units;
 const LESSONS=[];UNITS.forEach((u,ui)=>u.lessons.forEach(L=>{L.id=LESSONS.length;L.unit=ui;LESSONS.push(L)}));
 const KNOWN=[];{const k=[];LESSONS.forEach(L=>{if(L.t==='letters')L.ls.split('').forEach(c=>k.push(c));KNOWN.push(k.slice())})}
@@ -365,9 +374,12 @@ const ITEMS=[
  {id:'medal',name:'Медаль',slot:'chest',unit:6,svg:'<g><path d="M46 110L56 126M74 110L64 126" stroke="#1cb0f6" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="128" r="9" fill="#ffc800" stroke="#e0a000" stroke-width="2.5"/><path d="M60 122L61.9 126L66.2 126.5L63 129.4L63.9 133.7L60 131.5L56.1 133.7L57 129.4L53.8 126.5L58.1 126Z" fill="#fff" opacity=".9"/></g>'},
  {id:'flower',name:'Цветок',slot:'ear',streak:3,svg:'<g><circle cx="30" cy="30" r="6" fill="#ff86c8"/><circle cx="40" cy="30" r="6" fill="#ff86c8"/><circle cx="35" cy="22" r="6" fill="#ff86c8"/><circle cx="35" cy="38" r="6" fill="#ff86c8"/><circle cx="25" cy="38" r="0" fill="#ff86c8"/><circle cx="35" cy="30" r="5" fill="#ffc800"/></g>'},
  {id:'phones',name:'Наушники',slot:'head',streak:7,svg:'<g><path d="M20 70Q20 12 60 12Q100 12 100 70" stroke="#3a3a4a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="19" cy="72" rx="9" ry="14" fill="#ff4b4b" stroke="#c93030" stroke-width="2.5"/><ellipse cx="101" cy="72" rx="9" ry="14" fill="#ff4b4b" stroke="#c93030" stroke-width="2.5"/></g>'},
- {id:'wand',name:'Волшебная палочка',slot:'hand',streak:14,svg:'<g><path d="M96 130L114 92" stroke="#7a3b12" stroke-width="5" stroke-linecap="round"/><path d="M114 76L117.5 84L126 85L119.7 90.5L121.5 99L114 94.7L106.5 99L108.3 90.5L102 85L110.5 84Z" fill="#ffc800" stroke="#e0a000" stroke-width="2" stroke-linejoin="round"/></g>'}
+ {id:'wand',name:'Волшебная палочка',slot:'hand',streak:14,svg:'<g><path d="M96 130L114 92" stroke="#7a3b12" stroke-width="5" stroke-linecap="round"/><path d="M114 76L117.5 84L126 85L119.7 90.5L121.5 99L114 94.7L106.5 99L108.3 90.5L102 85L110.5 84Z" fill="#ffc800" stroke="#e0a000" stroke-width="2" stroke-linejoin="round"/></g>'},
+ {id:'wings',name:'Крылышки',slot:'back',unit:7,back:1,svg:'<g><ellipse cx="9" cy="62" rx="17" ry="30" transform="rotate(-18 9 62)" fill="#c9efff" stroke="#6bc4f0" stroke-width="3"/><ellipse cx="111" cy="62" rx="17" ry="30" transform="rotate(18 111 62)" fill="#c9efff" stroke="#6bc4f0" stroke-width="3"/><ellipse cx="15" cy="100" rx="11" ry="18" transform="rotate(22 15 100)" fill="#ffdcf3" stroke="#ff9fd8" stroke-width="3"/><ellipse cx="105" cy="100" rx="11" ry="18" transform="rotate(-22 105 100)" fill="#ffdcf3" stroke="#ff9fd8" stroke-width="3"/></g>'},
+ {id:'trophy',name:'Кубок',slot:'hand',unit:8,svg:'<g><path d="M2 92H30V106Q30 120 16 120Q2 120 2 106Z" fill="#ffc800" stroke="#e0a000" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 96Q-8 98 -4 108Q0 112 4 110M30 96Q40 98 36 108Q32 112 28 110" stroke="#e0a000" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="120" width="12" height="7" rx="2" fill="#e0a000"/><rect x="5" y="126" width="22" height="6" rx="3" fill="#c98f00"/><path d="M16 98L18 103L23 103.5L19.3 106.8L20.4 112L16 109.3L11.6 112L12.7 106.8L9 103.5L14 103Z" fill="#fff" opacity=".9"/></g>'},
+ {id:'santa',name:'Шапка Деда Мороза',slot:'head',ny:1,svg:'<g><path d="M36 38Q40 4 78 2Q70 16 84 38Z" fill="#e8384f"/><path d="M40 30Q52 22 66 24" stroke="#c82a40" stroke-width="3" fill="none" opacity=".6"/><ellipse cx="60" cy="38" rx="26" ry="7.5" fill="#fff"/><circle cx="80" cy="4" r="7.5" fill="#fff"/></g>'}
 ];
-const itemOwned=it=>it.streak?(P.best||0)>=it.streak:UNITS[it.unit].lessons.every(L=>P.done[L.id]);
+const itemOwned=it=>it.ny?isNY():it.streak?(P.best||0)>=it.streak:UNITS[it.unit].lessons.every(L=>P.done[L.id]);
 const wornList=()=>((P.wd&&P.wd.worn)||[]).filter(id=>{const it=ITEMS.find(x=>x.id===id);return it&&itemOwned(it)});
 function wearParts(list){
   const ids=list||wornList(),on=ITEMS.filter(it=>ids.includes(it.id));
@@ -398,7 +410,7 @@ function sanitizeP(o){
 function cleanName(n){const s=String(n||'').replace(/[^A-Za-zА-Яа-яЁё\- ]/g,'').replace(/\s+/g,' ').trim().slice(0,20);return s?s.charAt(0).toUpperCase()+s.slice(1):''}
 function sanitizeSet(o){
   const s=Object.assign({limit:15,unlock:false,voice:'',rate:.85,pitch:1.1,files:false,tts:{}},o&&typeof o==='object'?o:{});
-  s.name=cleanName(s.name);s.nameAsked=!!s.nameAsked;s.limit=[0,10,15,20].includes(+s.limit)?+s.limit:15;s.unlock=!!s.unlock;s.files=!!s.files;s.voice=String(s.voice||'');
+  s.name=cleanName(s.name);s.nameAsked=!!s.nameAsked;s.nyOff=!!s.nyOff;s.limit=[0,10,15,20].includes(+s.limit)?+s.limit:15;s.unlock=!!s.unlock;s.files=!!s.files;s.voice=String(s.voice||'');
   s.rate=Math.min(1.2,Math.max(.5,+s.rate||.85));s.pitch=Math.min(1.5,Math.max(.7,+s.pitch||1.1));
   if(!s.tts||typeof s.tts!=='object')s.tts={};return s;
 }
@@ -473,7 +485,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech(
 const sayL=l=>sayParts([Pl(l)]);
 const sayS=s=>sayParts([Ps(s)]);
 const sayW=w=>sayParts([Pw(w)]);
-function confetti(n=14){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='fall';s.textContent=['⭐','🌟','🍀','🦋'][i%4];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+function confetti(n=14){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='fall';s.textContent=(isNY()?['⭐','❄️','🎄','🎁']:['⭐','🌟','🍀','🦋'])[i%4];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
 function bindSnd(){const s=document.getElementById('snd');if(!s)return;s.onclick=()=>{soundOn=!soundOn;s.textContent=soundOn?'🔊':'🔇';if(!soundOn){try{speechSynthesis.cancel()}catch(e){}}}}
 
 /* ---------- прогресс ---------- */
@@ -558,7 +570,7 @@ function home(u){
     });
     h+=`</div>`;
   });
-  app.innerHTML=h+`</div><div class="crit" id="crit"></div><div class="hills"></div></div>`;bindSnd();document.getElementById('stk').onclick=streakScreen;
+  app.innerHTML=h+`</div>${snowHTML()}<div class="crit" id="crit">${isNY()?'<i class="nyd" style="left:20%;bottom:5vh">🎄</i><i class="nyd" style="left:80%;bottom:4vh">⛄</i>':''}</div><div class="hills"></div></div>`;bindSnd();document.getElementById('stk').onclick=streakScreen;
   const hasNew=ITEMS.some(it=>itemOwned(it)&&!P.wd.seen.includes(it.id));
   app.insertAdjacentHTML('beforeend',`<button class="wbtn" id="wbtn" aria-label="Гардероб">${foxSVG()}${hasNew?'<i class="nd">!</i>':''}</button>`);
   document.getElementById('wbtn').onclick=wardrobeScreen;
@@ -650,7 +662,7 @@ async function runLesson(id){
   const loop=async review=>{
     while(q.length){
       pf.style.width=(done/total*100)+'%';
-      const ex=q.shift();const r=await EX[ex.k](ex);if(!live())return false;
+      CUR.hint=null;lastAct=Date.now();lastHint=Date.now();const ex=q.shift();const r=await EX[ex.k](ex);if(!live())return false;
       if(!r.silent){await feedback(r);if(!live())return false}
       if(r.ok)done++;
       else if(!review){mist++;if(ex.l){P.err[ex.l]=(P.err[ex.l]||0)+1;save()}wrong.push(Object.assign({},ex))}
@@ -712,7 +724,7 @@ async function playQueue(q,color,fin){
   const bump=(e,d)=>{if(e.l)P.err[e.l]=Math.max(0,(P.err[e.l]||0)+d);else if(e.s||e.w){const k=e.s?'s:'+e.s:'w:'+e.w;P.errx[k]=Math.max(0,(P.errx[k]||0)+d)}};
   while(q.length){
     pf.style.width=(done/total*100)+'%';
-    const e=q.shift();const r=await EX[e.k](e);if(!live())return;
+    CUR.hint=null;lastAct=Date.now();lastHint=Date.now();const e=q.shift();const r=await EX[e.k](e);if(!live())return;
     if(!r.silent){await feedback(r);if(!live())return}
     if(r.ok){done++;if(!e.tries&&!r.silent)bump(e,-1)}
     else{mist++;if(!e.tries)bump(e,1);const t=(e.tries||0)+1;if(t>=3)done++;else{q.push(Object.assign({},e,{tries:t}));total++}}
@@ -918,29 +930,47 @@ function gameBook(i){
 }
 /* --- Рисуем --- */
 function gameDraw(){
-  sess++;clearTimers();stopSpeech();const tok=sess;const pool=gameLetters();let l=pick(pool);
+  sess++;clearTimers();stopSpeech();const tok=sess;const pool=gameLetters().filter(x=>SKEL.strokes[x]);let l=pick(pool),okN=0,busy=false,chk=0;
   const COL=['#ff4b4b','#ff9600','#ffc800','#58cc02','#1cb0f6','#ce82ff','#7a3b12'];
-  app.innerHTML=gTop()+`<div class="stage dstage"><div class="dwrap" id="dw"><div class="dguide" id="dg">${l}</div><canvas id="dc"></canvas></div>
+  app.innerHTML=gTop(`<span class="pill" id="gc">🎨 0/3</span>`)+`<div class="stage dstage"><div class="dwrap" id="dw"><canvas id="dg"></canvas><canvas id="dc"></canvas></div>
   <div class="dtools">${COL.map((c,i)=>`<button class="dcol ${i===0?'sel':''}" data-c="${c}" style="background:${c}"></button>`).join('')}<button class="dcol er" data-c="erase">🧽</button><button class="dcol" id="dclr">🗑️</button><button class="dcol" id="dnew">🔤</button></div></div>`;
   bindSnd();document.getElementById('back').onclick=gamesScreen;
-  const dw=document.getElementById('dw'),cv=document.getElementById('dc'),dg=document.getElementById('dg');
-  const k=window.devicePixelRatio||1;cv.width=Math.max(10,dw.clientWidth*k);cv.height=Math.max(10,dw.clientHeight*k);
+  const dw=document.getElementById('dw'),cv=document.getElementById('dc'),gcv=document.getElementById('dg'),gc=document.getElementById('gc');
+  const k=window.devicePixelRatio||1,W=Math.max(10,Math.round(dw.clientWidth*k)),Hh=Math.max(10,Math.round(dw.clientHeight*k));
+  cv.width=gcv.width=W;cv.height=gcv.height=Hh;
   const ctx=cv.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';
+  const Sg=Math.min(W,Hh)*.8,ox=(W-Sg)/2,oy=(Hh-Sg)/2;
+  const drawGuide=()=>{const g=gcv.getContext('2d');g.clearRect(0,0,W,Hh);g.strokeStyle='rgba(110,110,170,.2)';g.lineWidth=Sg*.09;g.lineCap=g.lineJoin='round';
+    SKEL.strokes[l].forEach(s=>{g.beginPath();s.forEach((p,i)=>{const x=ox+p[0]*Sg,y=oy+p[1]*Sg;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()})};
   let col=COL[0],drawing=false,lx=0,ly=0;
   const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
-  cv.onpointerdown=e=>{drawing=true;[lx,ly]=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}draw(lx,ly,lx,ly)};
-  cv.onpointermove=e=>{if(!drawing)return;const[x,y]=pos(e);draw(lx,ly,x,y);lx=x;ly=y};
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{drawing=false}));
   function draw(x0,y0,x1,y1){
     ctx.globalCompositeOperation=col==='erase'?'destination-out':'source-over';
     ctx.strokeStyle=col==='erase'?'#000':col;ctx.lineWidth=(col==='erase'?44:16)*k;
     ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
   }
-  app.querySelectorAll('.dcol[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;app.querySelectorAll('.dcol[data-c]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
-  document.getElementById('dclr').onclick=()=>ctx.clearRect(0,0,cv.width,cv.height);
   const ask=()=>sayParts([pp('draw_letter'),Pn(l)]);
-  document.getElementById('dnew').onclick=()=>{l=pick(pool.filter(x=>x!==l));dg.textContent=l;ctx.clearRect(0,0,cv.width,cv.height);ask()};
-  ask();
+  const nextLetter=()=>{l=pick(pool.filter(x=>x!==l));ctx.clearRect(0,0,W,Hh);drawGuide();ask()};
+  const check=()=>{
+    if(busy||tok!==sess)return;
+    const r=Sg*.075;let hit=0,tot=0;
+    SKEL.strokes[l].forEach(s=>resample(s,.05).forEach(p=>{
+      tot++;const w=Math.max(2,Math.round(2*r)),x=Math.max(0,Math.round(ox+p[0]*Sg-r)),y=Math.max(0,Math.round(oy+p[1]*Sg-r));
+      let d;try{d=ctx.getImageData(x,y,Math.min(w,W-x),Math.min(w,Hh-y)).data}catch(e){return}
+      for(let i=3;i<d.length;i+=16)if(d[i]>20){hit++;break}
+    }));
+    if(tot&&hit/tot>=.85){
+      busy=true;okN++;gc.textContent='🎨 '+okN+'/3';confetti(10);sayParts([pp(pick(PRID))]);
+      setTimeout(()=>{if(tok!==sess)return;if(okN>=3)finishGame({miss:0,again:gameDraw});else{busy=false;nextLetter()}},1700);
+    }
+  };
+  cv.onpointerdown=e=>{drawing=true;[lx,ly]=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}draw(lx,ly,lx,ly)};
+  cv.onpointermove=e=>{if(!drawing)return;const[x,y]=pos(e);draw(lx,ly,x,y);lx=x;ly=y};
+  ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{if(!drawing)return;drawing=false;clearTimeout(chk);chk=setTimeout(check,200)}));
+  app.querySelectorAll('.dcol[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;app.querySelectorAll('.dcol[data-c]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+  document.getElementById('dclr').onclick=()=>ctx.clearRect(0,0,W,Hh);
+  document.getElementById('dnew').onclick=()=>{if(!busy)nextLetter()};
+  drawGuide();ask();
 }
 /* --- Лиса --- */
 function foxPlay(){
@@ -973,7 +1003,7 @@ function hillHit(px,py){
   return y>=surface?{x,H,surface}:null;
 }
 function spawnCritter(hit){
-  const layer=document.getElementById('crit');if(!layer||layer.childElementCount>5)return;
+  const layer=document.getElementById('crit');if(!layer||layer.querySelectorAll('.cr').length>5)return;
   const emo=pick(Object.keys(CRIT)),c=document.createElement('i');c.className='cr';c.textContent=emo;
   c.style.left=hit.x+'px';c.style.bottom=(hit.H-hit.surface-10)+'px';
   layer.appendChild(c);setTimeout(()=>c.remove(),1800);
@@ -987,6 +1017,11 @@ app.addEventListener('click',e=>{
   const hit=hillHit(e.clientX,e.clientY);if(!hit)return;
   e.stopPropagation();e.preventDefault();spawnCritter(hit);
 },true);
+const isNY=()=>{if(typeof set!=='undefined'&&set.nyOff)return false;const d=new Date(),m=d.getMonth()+1,day=d.getDate();return(m===12&&day>=15)||(m===1&&day<=10)};
+const snowHTML=()=>isNY()?`<div class="snow">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+11)%100}%;animation-duration:${7+(i*13)%8}s;animation-delay:-${(i*7)%10}s;font-size:${12+(i*5)%14}px">${i%3?'❄':'❅'}</i>`).join('')}</div>`:'';
+const CUR={hint:null};let lastAct=Date.now(),lastHint=0;
+document.addEventListener('pointerdown',()=>{lastAct=Date.now()},true);
+setInterval(()=>{if(!CUR.hint||document.hidden)return;const n=Date.now();if(n-lastAct>9000&&n-lastHint>9000){lastHint=n;try{CUR.hint()}catch(e){}}},1000);
 function wearItem(it,on){
   const w=wornList().filter(id=>{const o=ITEMS.find(x=>x.id===id);return o.slot!==it.slot&&id!==it.id});
   if(on)w.push(it.id);
@@ -1009,7 +1044,7 @@ function wardrobeScreen(){
     const w=wornList();
     document.getElementById('bf').innerHTML=foxSVG('',w);
     document.getElementById('items').innerHTML=ITEMS.map(it=>{const own=itemOwned(it),on=w.includes(it.id);
-      return `<button class="icard ${own?'':'lock'} ${on?'on':''}" data-id="${it.id}"><span class="ifox">${foxSVG('',[it.id])}</span><span class="iu">${it.streak?'🔥'+it.streak:UNITS[it.unit].ic}</span>${own?(on?'<i class="ik">✓</i>':''):'<i class="ik">🔒</i>'}</button>`}).join('');
+      return `<button class="icard ${own?'':'lock'} ${on?'on':''}" data-id="${it.id}"><span class="ifox">${foxSVG('',[it.id])}</span><span class="iu">${it.ny?'🎄':it.streak?'🔥'+it.streak:UNITS[it.unit].ic}</span>${own?(on?'<i class="ik">✓</i>':''):'<i class="ik">🔒</i>'}</button>`}).join('');
     app.querySelectorAll('.icard').forEach(b=>b.onclick=()=>{
       const it=ITEMS.find(x=>x.id===b.dataset.id);
       if(!itemOwned(it)){b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240});sayParts([pp('wd_locked')]);return}
@@ -1030,7 +1065,8 @@ function choice(o){
     if(o.speak)o.speak();
     const rp=X.querySelector('.rep');if(rp)rp.onclick=()=>o.speak&&o.speak();
     const cards=[...X.querySelectorAll('.grid .card')];let sel=-1,locked=false;
-    const fin=i=>{locked=true;const ok=i===o.correct;cards[i].classList.remove('sel');cards[i].classList.add(ok?'ok':'bad');if(!ok)cards[o.correct].classList.add('ok');
+    CUR.hint=()=>{if(locked)return;o.speak&&o.speak();const c=cards[o.correct];if(c){c.classList.remove('hinted');void c.offsetWidth;c.classList.add('hinted')}};
+    const fin=i=>{locked=true;CUR.hint=null;const ok=i===o.correct;cards[i].classList.remove('sel');cards[i].classList.add(ok?'ok':'bad');if(!ok)cards[o.correct].classList.add('ok');
       document.getElementById('cf').innerHTML='';const c=o.opts[o.correct];res({ok,reveal:c.rv||c.h,after:c.after})};
     cards.forEach((c,i)=>c.onclick=()=>{
       if(locked)return;const p=o.opts[i];if(p.sp)p.sp();
@@ -1146,6 +1182,7 @@ EX.trace=ex=>new Promise(res=>{
   X.innerHTML=`<div class="say">Проведи пальцем по точкам</div><canvas id="cv" width="${S}" height="${S}"></canvas><button class="round" id="clr">🔄</button>`;
   sayParts([pp('trace')]);
   const cv=document.getElementById('cv'),c=cv.getContext('2d');
+  CUR.hint=()=>sayParts([pp('trace')]);
   const strokes=raw.map(s=>resample(s,.034).map(p=>[p[0]*S,p[1]*S]));
   const deco=(SKEL.deco[l]||[]).map(p=>[p[0]*S,p[1]*S]);
   let si=0,idx=0,drawing=false,down=false,fin=false;const t0=performance.now(),tol=S*.12,R=S*.2;
@@ -1186,7 +1223,7 @@ EX.trace=ex=>new Promise(res=>{
     for(let j=idx;j<Math.min(d.length,idx+16);j++){const dd=dist(p,d[j]);if(dd<bd){bd=dd;best=j}}
     if(best>idx&&bd<tol){idx=best;
       if(idx>=d.length-1){drawing=false;si++;idx=0;react('happy',700);
-        if(si>=strokes.length){fin=true;frame(performance.now());confetti(8);react('cheer',1200);sayParts([pp('praise_2')]);await wait(1100);res({ok:true,silent:true})}}}
+        if(si>=strokes.length){fin=true;CUR.hint=null;frame(performance.now());confetti(8);react('cheer',1200);sayParts([pp('praise_2')]);await wait(1100);res({ok:true,silent:true})}}}
   };
   cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>{drawing=false;down=false};
   document.getElementById('clr').onclick=()=>{idx=0;drawing=false;sayParts([pp('enc_4')])};
@@ -1214,10 +1251,11 @@ function build(o){
     X.innerHTML=`<div class="say">${o.q}</div>${o.vis}<div class="slots">${[...t].map(()=>'<span class="sl"></span>').join('')}</div><div class="tiles">`+tiles.map(x=>`<button class="card tile">${x}</button>`).join('')+`</div>`;
     o.speak();const rp=X.querySelector('.rep,.bigE');if(rp)rp.onclick=o.speak;
     const sl=[...X.querySelectorAll('.sl')];
+    CUR.hint=()=>{o.speak();const nt=[...X.querySelectorAll('.tile')].find(b=>!b.classList.contains('done')&&b.textContent===t[pos]);if(nt){nt.classList.remove('hinted');void nt.offsetWidth;nt.classList.add('hinted')}};
     X.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
       if(b.classList.contains('done'))return;
       if(b.textContent===t[pos]){b.classList.add('done');sl[pos].textContent=b.textContent;sl[pos].classList.add('f');pos++;react('happy',700);
-        if(pos===t.length){o.done();setTimeout(()=>res({ok:!wrong,reveal:t,after:o.say}),900)}}
+        if(pos===t.length){CUR.hint=null;o.done();setTimeout(()=>res({ok:!wrong,reveal:t,after:o.say}),900)}}
       else{wrong=true;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');react('sad',900);}
     });
   });
@@ -1289,6 +1327,7 @@ function parentScreen(){
   <div>${weak.length?'Чаще всего ошибки в буквах: <b>'+weak.join(' ')+'</b>. Они чаще попадают в повторения.':'Пока всё идёт хорошо.'}</div>
   <div>Время игры до перерыва:</div><div class="rowb">`+[10,15,20,0].map(m=>`<button class="btn ${set.limit===m?'sel':''}" data-m="${m}">${m?m+' мин':'без лимита'}</button>`).join('')+`</div>
   <button class="btn ${set.unlock?'sel':''}" id="unl">${set.unlock?'Все уроки открыты':'Открыть все уроки'}</button>
+  <button class="btn ${set.nyOff?'':'sel'}" id="nyb">🎄 Новогоднее оформление: ${set.nyOff?'выкл':'вкл'}</button>
   <label>Имя малыша: <input id="cname" maxlength="20" autocomplete="off" placeholder="не задано" value="${set.name}" style="font:inherit;font-weight:700;padding:8px 12px;border-radius:12px;border:2px solid #cfe3f7;width:min(60vw,220px)"></label>
 <div class="wsum">${weekSummaryHTML()}<button class="btn" id="wdl">⬇ Скачать итоги</button></div>
   <h3 style="margin:6px 0 0">Озвучка</h3>
@@ -1343,6 +1382,7 @@ function parentScreen(){
     try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}
     location.reload();
   };
+  document.getElementById('nyb').onclick=()=>{set.nyOff=!set.nyOff;lsSet('abc-set',set);parentScreen()};
   document.getElementById('unl').onclick=()=>{set.unlock=!set.unlock;lsSet('abc-set',set);parentScreen()};
   document.getElementById('reset').onclick=()=>{if(confirm('Удалить весь прогресс?')){P=freshP();save();try{localStorage.removeItem(KEY+'-bak')}catch(e){}parentScreen()}};
 }
@@ -1356,7 +1396,7 @@ function restScreen(){
 }
 
 /* ---------- старт ---------- */
-app.innerHTML=`<div class="stage splash">`+[['А','8%','12%','#ff6a3d','0s'],['Б','80%','10%','#1cb0f6','1s'],['В','14%','62%','#ce82ff','2s'],['Я','84%','58%','#58cc02','.5s'],['О','46%','6%','#ffc800','1.5s'],['М','70%','78%','#ff4b4b','2.5s'],['Т','24%','82%','#00cd9c','3s']].map(a=>`<i class="fl" style="--x:${a[1]};--y:${a[2]};--c:${a[3]};--d:${a[4]}">${a[0]}</i>`).join('')+`<div class="fox">${foxSVG()}</div><h1>Азбука-лес</h1>${set.name?`<div class="say">Привет, ${set.name}!</div>`:''}<button class="go" id="start">▶</button></div>`;
+app.innerHTML=`<div class="stage splash">${snowHTML()}`+[['А','8%','12%','#ff6a3d','0s'],['Б','80%','10%','#1cb0f6','1s'],['В','14%','62%','#ce82ff','2s'],['Я','84%','58%','#58cc02','.5s'],['О','46%','6%','#ffc800','1.5s'],['М','70%','78%','#ff4b4b','2.5s'],['Т','24%','82%','#00cd9c','3s']].map(a=>`<i class="fl" style="--x:${a[1]};--y:${a[2]};--c:${a[3]};--d:${a[4]}">${a[0]}</i>`).join('')+`<div class="fox">${foxSVG()}</div><h1>Азбука-лес</h1>${set.name?`<div class="say">Привет, ${set.name}!</div>`:''}<button class="go" id="start">▶</button></div>`;
 setTimeout(()=>{loadVoices();const st=document.querySelector('.stage');if(!voices.length&&st&&document.getElementById('start')){const n=document.createElement('div');n.className='say';n.style.fontSize='14px';n.textContent='На устройстве нет русского голоса. Взрослому: раздел ⚙️ → Озвучка.';st.appendChild(n)}},1200);
 document.getElementById('start').onclick=()=>{started=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}const go=()=>{sayParts([...namePart(),pp('hello')]);home()};
   if(set.nameAsked)go();else nameScreen(go)};
